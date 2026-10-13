@@ -2,16 +2,22 @@
 <html xmlns="http://www.w3.org/1999/xhtml" lang="en" xml:lang="en"><head>
 <meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
 <meta charset="utf-8">
-<meta name="generator" content="quarto-1.7.32">
+<meta name="generator" content="quarto-1.10.18">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
 <meta name="author" content="Dr.&nbsp;Leticia Pablos Robles">
-<meta name="dcterms.date" content="2025-10-10">
-<title>Assignment #2 Data Exploration with R - Answer Key – Fundamentals of Linear Models 2025-2026: Workbook</title>
+<meta name="dcterms.date" content="2027-01-10">
+<title>Assignment #2 Data Exploration with R - Answer Key – Fundamentals of Linear Models 2026-2027: Workbook</title>
 <style>
-code{white-space: pre-wrap;}
+/* Default styles provided by pandoc.
+** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
+*/
 span.smallcaps{font-variant: small-caps;}
-div.columns{display: flex; gap: min(4vw, 1.5em);}
-div.column{flex: auto; overflow-x: auto;}
+div.columns{display: flex; gap: 1.5em;}
+div.column{flex: auto;}
+@media screen {
+div.columns{gap: min(4vw, 1.5em);}
+div.column{overflow-x: auto;}
+}
 div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
 ul.task-list{list-style: none;}
 ul.task-list li input[type="checkbox"] {
@@ -72,10 +78,10 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <script src="site_libs/quarto-html/tippy.umd.min.js"></script>
 <script src="site_libs/quarto-html/anchor.min.js"></script>
 <link href="site_libs/quarto-html/tippy.css" rel="stylesheet">
-<link href="site_libs/quarto-html/quarto-syntax-highlighting-37eea08aefeeee20ff55810ff984fec1.css" rel="stylesheet" id="quarto-text-highlighting-styles">
+<link href="site_libs/quarto-html/quarto-syntax-highlighting-64a204ab8560d761af7679ceaba22944.css" rel="stylesheet" id="quarto-text-highlighting-styles">
 <script src="site_libs/bootstrap/bootstrap.min.js"></script>
 <link href="site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
-<link href="site_libs/bootstrap/bootstrap-485d01fc63b59abcd3ee1bf1e8e2748d.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light"><script id="quarto-search-options" type="application/json">{
+<link href="site_libs/bootstrap/bootstrap-d3f7f8e73c8d287b30bcf59c2b563615.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light"><script id="quarto-search-options" type="application/json">{
   "location": "sidebar",
   "copy-button": false,
   "collapse-after": 3,
@@ -101,7 +107,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
     "search-submit-button-title": "Submit",
     "search-label": "Search"
   }
-}</script><script src="https://cdnjs.cloudflare.com/polyfill/v3/polyfill.min.js?features=es6"></script><script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml-full.js" type="text/javascript"></script><script type="text/javascript">
+}</script><script src="https://cdnjs.cloudflare.com/polyfill/v3/polyfill.min.js?features=es6"></script><script defer="" src="https://cdn.jsdelivr.net/npm/mathjax@4/tex-chtml.js" type="text/javascript"></script><script type="text/javascript">
 const typesetMath = (el) => {
   if (window.MathJax) {
     // MathJax Typeset
@@ -112,7 +118,7 @@ const typesetMath = (el) => {
     var macros = [];
     for (var i = 0; i < mathElements.length; i++) {
       var texText = mathElements[i].firstChild;
-      if (mathElements[i].tagName == "SPAN") {
+      if (mathElements[i].tagName == "SPAN" && texText && texText.data) {
         window.katex.render(texText.data, mathElements[i], {
           displayMode: mathElements[i].classList.contains('display'),
           throwOnError: false,
@@ -146,7 +152,7 @@ window.Quarto = {
 <!-- sidebar -->
   <nav id="quarto-sidebar" class="sidebar collapse collapse-horizontal quarto-sidebar-collapse-item sidebar-navigation floating overflow-auto"><div class="pt-lg-2 mt-2 text-left sidebar-header">
     <div class="sidebar-title mb-0 py-0">
-      <a href="./">Fundamentals of Linear Models 2025-2026: Workbook</a> 
+      <a href="./">Fundamentals of Linear Models 2026-2027: Workbook</a> 
         <div class="sidebar-tools-main">
   <a href="" class="quarto-reader-toggle quarto-navigation-tool px-1" onclick="window.quartoToggleReader(); return false;" title="Toggle reader mode">
   <div class="quarto-reader-toggle-btn">
@@ -284,12 +290,6 @@ window.Quarto = {
  <span class="menu-text">Linear Models in R with <em>lm()</em></span></a>
   </div>
 </li>
-          <li class="sidebar-item">
-  <div class="sidebar-item-container"> 
-  <a href="./assignment3_key.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text">Assignment #3 Linear fitting with R - Answer Key</span></a>
-  </div>
-</li>
       </ul>
 </li>
         <li class="sidebar-item sidebar-item-section">
@@ -331,12 +331,6 @@ window.Quarto = {
  <span class="menu-text">Simple Linear Model reporting</span></a>
   </div>
 </li>
-          <li class="sidebar-item">
-  <div class="sidebar-item-container"> 
-  <a href="./assignment4_key.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text">Assignment #4 - Linear fitting with R II - Answer Key</span></a>
-  </div>
-</li>
       </ul>
 </li>
         <li class="sidebar-item sidebar-item-section">
@@ -366,12 +360,6 @@ window.Quarto = {
  <span class="menu-text">Multiple Linear Regression with several predictors</span></a>
   </div>
 </li>
-          <li class="sidebar-item">
-  <div class="sidebar-item-container"> 
-  <a href="./assignment5_key.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text">Assignment #5 - An EEG Processing Pipeline - Answer Key</span></a>
-  </div>
-</li>
       </ul>
 </li>
         <li class="sidebar-item sidebar-item-section">
@@ -399,12 +387,6 @@ window.Quarto = {
   <div class="sidebar-item-container"> 
   <a href="./model_multicollinearity.html" class="sidebar-item-text sidebar-link">
  <span class="menu-text">Multicollinearity</span></a>
-  </div>
-</li>
-          <li class="sidebar-item">
-  <div class="sidebar-item-container"> 
-  <a href="./assignment6_key.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text">Assignment #6 - An EEG Processing Pipeline II - Answer Key</span></a>
   </div>
 </li>
       </ul>
@@ -459,7 +441,7 @@ window.Quarto = {
     <div>
     <div class="quarto-title-meta-heading">Published</div>
     <div class="quarto-title-meta-contents">
-      <p class="date">October 10, 2025</p>
+      <p class="date">January 10, 2027</p>
     </div>
   </div>
   
@@ -478,8 +460,8 @@ window.Quarto = {
 <p>The data for the exercise is contained in the file <code>BasqueNPI.Rda</code> in the <code>/data</code> folder.</p>
 <p>This is a R format file, containing a data table. The data was saved using <code><a href="https://rdrr.io/r/base/readRDS.html">saveRDS()</a></code> function so it can be read using <code><a href="https://rdrr.io/r/base/readRDS.html">readRDS()</a></code> as described in the <a href="https://lpablosrobles.github.io/Fundamentals-Linear-Models-workbook/read_data.html#sec-r-read">first workgroup section describing how to load a R format file</a>.</p>
 <div class="cell">
-<div class="sourceCode" id="cb1"><pre class="downlit sourceCode r code-with-copy"><code class="sourceCode R"><span><span class="co">#Read dataset</span></span>
-<span><span class="va">dfBasqueNPI</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/readRDS.html">readRDS</a></span><span class="op">(</span><span class="st">'./data/BasqueNPI.Rda'</span><span class="op">)</span></span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb1"><pre class="downlit sourceCode r code-with-copy"><code class="sourceCode R"><span><span class="co">#Read dataset</span></span>
+<span><span class="va">dfBasqueNPI</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/readRDS.html">readRDS</a></span><span class="op">(</span><span class="st">'./data/BasqueNPI.Rda'</span><span class="op">)</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
 <div class="callout callout-style-default callout-tip callout-titled">
 <div class="callout-header d-flex align-content-center">
@@ -550,9 +532,9 @@ Caution
 <section id="select-a-subset-of-the-data" class="level3"><h3 class="anchored" data-anchor-id="select-a-subset-of-the-data">2.1 Select a subset of the data</h3>
 <p>Select a subset of data with only the target items from the experiment</p>
 <div class="cell">
-<div class="sourceCode" id="cb2"><pre class="downlit sourceCode r code-with-copy"><code class="sourceCode R"><span><span class="co">#Your code</span></span>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb2"><pre class="downlit sourceCode r code-with-copy"><code class="sourceCode R"><span><span class="co">#Your code</span></span>
 <span><span class="va">basquenpi_data</span> <span class="op">&lt;-</span> <span class="va">dfBasqueNPI</span> <span class="op">%&gt;%</span> <span class="fu"><a href="https://rdrr.io/r/stats/filter.html">filter</a></span><span class="op">(</span><span class="va">EXPT</span><span class="op">==</span><span class="st">"basquenpi"</span><span class="op">)</span></span>
-<span><span class="fu"><a href="https://rdrr.io/r/utils/head.html">head</a></span><span class="op">(</span><span class="va">basquenpi_data</span><span class="op">)</span></span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<span><span class="fu"><a href="https://rdrr.io/r/utils/head.html">head</a></span><span class="op">(</span><span class="va">basquenpi_data</span><span class="op">)</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
 <pre><code>       EXPT Item Subject SequenceBin WordNumber       Word RegionNumber RWRT
 1 basquenpi    5       1          11          1      Kepak            1  554
@@ -574,8 +556,8 @@ Caution
 <section id="plot-histogram-of-raw-reading-time-rwrt" class="level4"><h4 class="anchored" data-anchor-id="plot-histogram-of-raw-reading-time-rwrt">Plot histogram of Raw Reading Time (RWRT)</h4>
 <p>To plot a histogram of the <strong>Raw Reading Time (RWRT)</strong> we use <code>ggplot()</code></p>
 <div class="cell">
-<div class="sourceCode" id="cb4"><pre class="downlit sourceCode r code-with-copy"><code class="sourceCode R"><span><span class="co">#Plot histogram</span></span>
-<span><span class="va">basquenpi_data</span> <span class="op">%&gt;%</span> <span class="fu">ggplot</span><span class="op">(</span><span class="fu">aes</span><span class="op">(</span>x <span class="op">=</span> <span class="va">RWRT</span><span class="op">)</span><span class="op">)</span> <span class="op">+</span> <span class="fu">geom_histogram</span><span class="op">(</span><span class="op">)</span></span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb4"><pre class="downlit sourceCode r code-with-copy"><code class="sourceCode R"><span><span class="co">#Plot histogram</span></span>
+<span><span class="va">basquenpi_data</span> <span class="op">%&gt;%</span> <span class="fu">ggplot</span><span class="op">(</span><span class="fu">aes</span><span class="op">(</span>x <span class="op">=</span> <span class="va">RWRT</span><span class="op">)</span><span class="op">)</span> <span class="op">+</span> <span class="fu">geom_histogram</span><span class="op">(</span><span class="op">)</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output-display">
 <div>
 <figure class="figure"><p><img src="assignment2_key_files/figure-html/unnamed-chunk-4-1.png" class="img-fluid figure-img" width="672"></p>
@@ -590,7 +572,7 @@ Caution
 <li>
 <p>Most values seem to be between 0 and 2000: the default plot created by <code>geom.histogram()</code> uses 30 subdivisions or <em>bins</em>. To have a more fine grouping, we can indicate the number of bins used with the argument <code>bins</code></p>
 <div class="cell">
-<div class="sourceCode" id="cb5"><pre class="downlit sourceCode r code-with-copy"><code class="sourceCode R"><span><span class="va">basquenpi_data</span> <span class="op">%&gt;%</span> <span class="fu">ggplot</span><span class="op">(</span><span class="fu">aes</span><span class="op">(</span>x <span class="op">=</span> <span class="va">RWRT</span><span class="op">)</span><span class="op">)</span> <span class="op">+</span> <span class="fu">geom_histogram</span><span class="op">(</span>bins <span class="op">=</span> <span class="fl">60</span><span class="op">)</span></span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb5"><pre class="downlit sourceCode r code-with-copy"><code class="sourceCode R"><span><span class="va">basquenpi_data</span> <span class="op">%&gt;%</span> <span class="fu">ggplot</span><span class="op">(</span><span class="fu">aes</span><span class="op">(</span>x <span class="op">=</span> <span class="va">RWRT</span><span class="op">)</span><span class="op">)</span> <span class="op">+</span> <span class="fu">geom_histogram</span><span class="op">(</span>bins <span class="op">=</span> <span class="fl">60</span><span class="op">)</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output-display">
 <div>
 <figure class="figure"><p><img src="assignment2_key_files/figure-html/unnamed-chunk-5-1.png" class="img-fluid figure-img" width="672"></p>
@@ -607,7 +589,7 @@ Caution
 <p>We can check the histogram only for values of the RWRT less than a certain limit.</p>
 <p>We will normally perform a filtering of outliers based on the knowledge of our experiement and the intial data exploration. For example, looking at the plot above, we could eliminate those trials with RWRT &gt; 3000 ms considering that they are too long to be valid. Let’s plot a new histogram with only those trials with RWRT &lt; 3000.</p>
 <div class="cell">
-<div class="sourceCode" id="cb6"><pre class="downlit sourceCode r code-with-copy"><code class="sourceCode R"><span><span class="va">basquenpi_data</span> <span class="op">%&gt;%</span> <span class="fu"><a href="https://rdrr.io/r/stats/filter.html">filter</a></span><span class="op">(</span><span class="va">RWRT</span><span class="op">&lt;</span><span class="fl">3000</span><span class="op">)</span> <span class="op">%&gt;%</span> <span class="fu">ggplot</span><span class="op">(</span><span class="fu">aes</span><span class="op">(</span>x <span class="op">=</span> <span class="va">RWRT</span><span class="op">)</span><span class="op">)</span> <span class="op">+</span> <span class="fu">geom_histogram</span><span class="op">(</span>bins <span class="op">=</span> <span class="fl">60</span><span class="op">)</span></span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb6"><pre class="downlit sourceCode r code-with-copy"><code class="sourceCode R"><span><span class="va">basquenpi_data</span> <span class="op">%&gt;%</span> <span class="fu"><a href="https://rdrr.io/r/stats/filter.html">filter</a></span><span class="op">(</span><span class="va">RWRT</span><span class="op">&lt;</span><span class="fl">3000</span><span class="op">)</span> <span class="op">%&gt;%</span> <span class="fu">ggplot</span><span class="op">(</span><span class="fu">aes</span><span class="op">(</span>x <span class="op">=</span> <span class="va">RWRT</span><span class="op">)</span><span class="op">)</span> <span class="op">+</span> <span class="fu">geom_histogram</span><span class="op">(</span>bins <span class="op">=</span> <span class="fl">60</span><span class="op">)</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output-display">
 <div>
 <figure class="figure"><p><img src="assignment2_key_files/figure-html/unnamed-chunk-6-1.png" class="img-fluid figure-img" width="672"></p>
@@ -621,21 +603,21 @@ Caution
 <p><span class="math inline">\(Percentage\,removed\,trials = \dfrac{n_{total}-n_{filtered}}{n_{total}}*100\)</span>.</p>
 <p>There are many ways to know the size of observations in a dataframe (i.e.&nbsp;number of rows). The example below uses the function <code><a href="https://rdrr.io/r/base/nrow.html">nrow()</a></code> . We also demonstrate how you can write the results with a message on the screen using <code><a href="https://rdrr.io/r/base/cat.html">cat()</a></code></p>
 <div class="cell">
-<div class="sourceCode" id="cb7"><pre class="downlit sourceCode r code-with-copy"><code class="sourceCode R"><span><span class="co"># calculation</span></span>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb7"><pre class="downlit sourceCode r code-with-copy"><code class="sourceCode R"><span><span class="co"># calculation</span></span>
 <span><span class="va">n_total</span> <span class="op">&lt;-</span> <span class="va">basquenpi_data</span> <span class="op">%&gt;%</span> <span class="fu"><a href="https://rdrr.io/r/base/nrow.html">nrow</a></span><span class="op">(</span><span class="op">)</span></span>
 <span><span class="va">n_filtered</span> <span class="op">&lt;-</span> <span class="va">basquenpi_data</span> <span class="op">%&gt;%</span> <span class="fu"><a href="https://rdrr.io/r/stats/filter.html">filter</a></span><span class="op">(</span><span class="va">RWRT</span><span class="op">&lt;</span><span class="fl">3000</span><span class="op">)</span> <span class="op">%&gt;%</span> <span class="fu"><a href="https://rdrr.io/r/base/nrow.html">nrow</a></span><span class="op">(</span><span class="op">)</span></span>
 <span></span>
 <span><span class="va">n_removed</span> <span class="op">&lt;-</span> <span class="op">(</span><span class="va">n_total</span> <span class="op">-</span> <span class="va">n_filtered</span><span class="op">)</span><span class="op">/</span><span class="va">n_total</span> <span class="op">*</span> <span class="fl">100</span></span>
 <span></span>
-<span><span class="fu"><a href="https://rdrr.io/r/base/cat.html">cat</a></span><span class="op">(</span><span class="st">"Total number of observations: "</span>, <span class="va">n_total</span>, <span class="st">"\n"</span><span class="op">)</span></span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<span><span class="fu"><a href="https://rdrr.io/r/base/cat.html">cat</a></span><span class="op">(</span><span class="st">"Total number of observations: "</span>, <span class="va">n_total</span>, <span class="st">"\n"</span><span class="op">)</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
 <pre><code>Total number of observations:  7328 </code></pre>
 </div>
-<div class="sourceCode" id="cb9"><pre class="downlit sourceCode r code-with-copy"><code class="sourceCode R"><span><span class="fu"><a href="https://rdrr.io/r/base/cat.html">cat</a></span><span class="op">(</span><span class="st">"Number of observations with RWRT &gt; 3000: "</span>, <span class="op">(</span><span class="va">n_total</span> <span class="op">-</span> <span class="va">n_filtered</span><span class="op">)</span> , <span class="st">"\n"</span><span class="op">)</span></span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb9"><pre class="downlit sourceCode r code-with-copy"><code class="sourceCode R"><span><span class="fu"><a href="https://rdrr.io/r/base/cat.html">cat</a></span><span class="op">(</span><span class="st">"Number of observations with RWRT &gt; 3000: "</span>, <span class="op">(</span><span class="va">n_total</span> <span class="op">-</span> <span class="va">n_filtered</span><span class="op">)</span> , <span class="st">"\n"</span><span class="op">)</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
 <pre><code>Number of observations with RWRT &gt; 3000:  44 </code></pre>
 </div>
-<div class="sourceCode" id="cb11"><pre class="downlit sourceCode r code-with-copy"><code class="sourceCode R"><span><span class="fu"><a href="https://rdrr.io/r/base/cat.html">cat</a></span><span class="op">(</span><span class="st">"Percentage of data removed: "</span>, <span class="va">n_removed</span>, <span class="st">"%"</span>,<span class="st">"\n"</span><span class="op">)</span></span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb11"><pre class="downlit sourceCode r code-with-copy"><code class="sourceCode R"><span><span class="fu"><a href="https://rdrr.io/r/base/cat.html">cat</a></span><span class="op">(</span><span class="st">"Percentage of data removed: "</span>, <span class="va">n_removed</span>, <span class="st">"%"</span>,<span class="st">"\n"</span><span class="op">)</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
 <pre><code>Percentage of data removed:  0.6004367 % </code></pre>
 </div>
@@ -646,7 +628,7 @@ Caution
 <p>The Residual Reading Time (RSRT) is a way to correct for sentence length, word length, and individual differences between participants’ reading speeds. It is referenced to the average reading time per participant, and can have negative values (indicating faster reading than the average). We will look at the way it is calculated in an assignment once we have gone over the principles of regression.</p>
 <p>For the purpose of this exercise we can plot the histogram to compare with the RWRT.</p>
 <div class="cell">
-<div class="sourceCode" id="cb13"><pre class="downlit sourceCode r code-with-copy"><code class="sourceCode R"><span><span class="va">basquenpi_data</span> <span class="op">%&gt;%</span> <span class="fu">ggplot</span><span class="op">(</span><span class="fu">aes</span><span class="op">(</span>x <span class="op">=</span> <span class="va">RSRT</span><span class="op">)</span><span class="op">)</span> <span class="op">+</span> <span class="fu">geom_histogram</span><span class="op">(</span>bins <span class="op">=</span> <span class="fl">60</span><span class="op">)</span></span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb13"><pre class="downlit sourceCode r code-with-copy"><code class="sourceCode R"><span><span class="va">basquenpi_data</span> <span class="op">%&gt;%</span> <span class="fu">ggplot</span><span class="op">(</span><span class="fu">aes</span><span class="op">(</span>x <span class="op">=</span> <span class="va">RSRT</span><span class="op">)</span><span class="op">)</span> <span class="op">+</span> <span class="fu">geom_histogram</span><span class="op">(</span>bins <span class="op">=</span> <span class="fl">60</span><span class="op">)</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output-display">
 <div>
 <figure class="figure"><p><img src="assignment2_key_files/figure-html/unnamed-chunk-8-1.png" class="img-fluid figure-img" width="672"></p>
@@ -660,7 +642,7 @@ Caution
 <li>
 <p>Let’s plot the distribution of RSRT filtering the data as above based on the <strong>RWRT</strong> (RWRT&lt;3000).</p>
 <div class="cell">
-<div class="sourceCode" id="cb14"><pre class="downlit sourceCode r code-with-copy"><code class="sourceCode R"><span><span class="va">basquenpi_data</span> <span class="op">%&gt;%</span> <span class="fu"><a href="https://rdrr.io/r/stats/filter.html">filter</a></span><span class="op">(</span><span class="va">RWRT</span><span class="op">&lt;</span><span class="fl">3000</span><span class="op">)</span> <span class="op">%&gt;%</span> <span class="fu">ggplot</span><span class="op">(</span><span class="fu">aes</span><span class="op">(</span>x <span class="op">=</span> <span class="va">RSRT</span><span class="op">)</span><span class="op">)</span> <span class="op">+</span> <span class="fu">geom_histogram</span><span class="op">(</span>bins <span class="op">=</span> <span class="fl">60</span><span class="op">)</span></span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb14"><pre class="downlit sourceCode r code-with-copy"><code class="sourceCode R"><span><span class="va">basquenpi_data</span> <span class="op">%&gt;%</span> <span class="fu"><a href="https://rdrr.io/r/stats/filter.html">filter</a></span><span class="op">(</span><span class="va">RWRT</span><span class="op">&lt;</span><span class="fl">3000</span><span class="op">)</span> <span class="op">%&gt;%</span> <span class="fu">ggplot</span><span class="op">(</span><span class="fu">aes</span><span class="op">(</span>x <span class="op">=</span> <span class="va">RSRT</span><span class="op">)</span><span class="op">)</span> <span class="op">+</span> <span class="fu">geom_histogram</span><span class="op">(</span>bins <span class="op">=</span> <span class="fl">60</span><span class="op">)</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output-display">
 <div>
 <figure class="figure"><p><img src="assignment2_key_files/figure-html/unnamed-chunk-9-1.png" class="img-fluid figure-img" width="672"></p>
@@ -674,7 +656,7 @@ Caution
 <p>Skewness and kurtosis values using the functions with the same name in the library <code>moments</code>.</p>
 <p>Calculate Skewness for RWRT</p>
 <div class="cell">
-<div class="sourceCode" id="cb15"><pre class="downlit sourceCode r code-with-copy"><code class="sourceCode R"><span><span class="fu">skewness</span><span class="op">(</span><span class="va">basquenpi_data</span><span class="op">$</span><span class="va">RWRT</span><span class="op">)</span>  </span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb15"><pre class="downlit sourceCode r code-with-copy"><code class="sourceCode R"><span><span class="fu">skewness</span><span class="op">(</span><span class="va">basquenpi_data</span><span class="op">$</span><span class="va">RWRT</span><span class="op">)</span>  </span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
 <pre><code>[1] 6.682073</code></pre>
 </div>
@@ -685,7 +667,7 @@ Caution
 </ul>
 <p>Calculate Kurtosis for <code>RWRT</code></p>
 <div class="cell">
-<div class="sourceCode" id="cb17"><pre class="downlit sourceCode r code-with-copy"><code class="sourceCode R"><span><span class="fu">kurtosis</span><span class="op">(</span><span class="va">basquenpi_data</span><span class="op">$</span><span class="va">RWRT</span><span class="op">)</span></span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb17"><pre class="downlit sourceCode r code-with-copy"><code class="sourceCode R"><span><span class="fu">kurtosis</span><span class="op">(</span><span class="va">basquenpi_data</span><span class="op">$</span><span class="va">RWRT</span><span class="op">)</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
 <pre><code>[1] 96.25985</code></pre>
 </div>
@@ -696,11 +678,11 @@ Caution
 </ul>
 <p>Below we calculate the same values for the <code>RSRT</code></p>
 <div class="cell">
-<div class="sourceCode" id="cb19"><pre class="downlit sourceCode r code-with-copy"><code class="sourceCode R"><span><span class="fu">skewness</span><span class="op">(</span><span class="va">basquenpi_data</span><span class="op">$</span><span class="va">RSRT</span><span class="op">)</span> </span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb19"><pre class="downlit sourceCode r code-with-copy"><code class="sourceCode R"><span><span class="fu">skewness</span><span class="op">(</span><span class="va">basquenpi_data</span><span class="op">$</span><span class="va">RSRT</span><span class="op">)</span> </span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
 <pre><code>[1] 7.348828</code></pre>
 </div>
-<div class="sourceCode" id="cb21"><pre class="downlit sourceCode r code-with-copy"><code class="sourceCode R"><span><span class="fu">kurtosis</span><span class="op">(</span><span class="va">basquenpi_data</span><span class="op">$</span><span class="va">RSRT</span><span class="op">)</span></span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb21"><pre class="downlit sourceCode r code-with-copy"><code class="sourceCode R"><span><span class="fu">kurtosis</span><span class="op">(</span><span class="va">basquenpi_data</span><span class="op">$</span><span class="va">RSRT</span><span class="op">)</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
 <pre><code>[1] 118.0003</code></pre>
 </div>
@@ -710,21 +692,21 @@ Caution
 </ul>
 <p>Finally let’s look at the values on the dataset for values of RT &lt; 3000 ms</p>
 <div class="cell">
-<div class="sourceCode" id="cb23"><pre class="downlit sourceCode r code-with-copy"><code class="sourceCode R"><span><span class="va">basquenpi_filtered</span><span class="op">&lt;-</span><span class="va">basquenpi_data</span> <span class="op">%&gt;%</span> <span class="fu"><a href="https://rdrr.io/r/stats/filter.html">filter</a></span><span class="op">(</span><span class="va">RWRT</span> <span class="op">&lt;</span> <span class="fl">3000</span><span class="op">)</span></span>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb23"><pre class="downlit sourceCode r code-with-copy"><code class="sourceCode R"><span><span class="va">basquenpi_filtered</span><span class="op">&lt;-</span><span class="va">basquenpi_data</span> <span class="op">%&gt;%</span> <span class="fu"><a href="https://rdrr.io/r/stats/filter.html">filter</a></span><span class="op">(</span><span class="va">RWRT</span> <span class="op">&lt;</span> <span class="fl">3000</span><span class="op">)</span></span>
 <span></span>
-<span><span class="fu">skewness</span><span class="op">(</span><span class="va">basquenpi_filtered</span><span class="op">$</span><span class="va">RWRT</span><span class="op">)</span></span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<span><span class="fu">skewness</span><span class="op">(</span><span class="va">basquenpi_filtered</span><span class="op">$</span><span class="va">RWRT</span><span class="op">)</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
 <pre><code>[1] 2.377025</code></pre>
 </div>
-<div class="sourceCode" id="cb25"><pre class="downlit sourceCode r code-with-copy"><code class="sourceCode R"><span><span class="fu">kurtosis</span><span class="op">(</span><span class="va">basquenpi_filtered</span><span class="op">$</span><span class="va">RWRT</span><span class="op">)</span></span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb25"><pre class="downlit sourceCode r code-with-copy"><code class="sourceCode R"><span><span class="fu">kurtosis</span><span class="op">(</span><span class="va">basquenpi_filtered</span><span class="op">$</span><span class="va">RWRT</span><span class="op">)</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
 <pre><code>[1] 10.67131</code></pre>
 </div>
-<div class="sourceCode" id="cb27"><pre class="downlit sourceCode r code-with-copy"><code class="sourceCode R"><span><span class="fu">skewness</span><span class="op">(</span><span class="va">basquenpi_filtered</span><span class="op">$</span><span class="va">RSRT</span><span class="op">)</span></span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb27"><pre class="downlit sourceCode r code-with-copy"><code class="sourceCode R"><span><span class="fu">skewness</span><span class="op">(</span><span class="va">basquenpi_filtered</span><span class="op">$</span><span class="va">RSRT</span><span class="op">)</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
 <pre><code>[1] 2.226802</code></pre>
 </div>
-<div class="sourceCode" id="cb29"><pre class="downlit sourceCode r code-with-copy"><code class="sourceCode R"><span><span class="fu">kurtosis</span><span class="op">(</span><span class="va">basquenpi_filtered</span><span class="op">$</span><span class="va">RSRT</span><span class="op">)</span></span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb29"><pre class="downlit sourceCode r code-with-copy"><code class="sourceCode R"><span><span class="fu">kurtosis</span><span class="op">(</span><span class="va">basquenpi_filtered</span><span class="op">$</span><span class="va">RSRT</span><span class="op">)</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
 <pre><code>[1] 11.14173</code></pre>
 </div>
@@ -734,10 +716,14 @@ Caution
 <p>Calculate the mean and standard deviation of the Raw Reading Time (RWRT) for the different experimental conditions <u><strong>in Region Number 5</strong></u> to generate a summary table.</p>
 <p>There are many ways to do this in R. Below we include one way using tidyverse summarize function:</p>
 <div class="cell">
-<div class="sourceCode" id="cb31"><pre class="downlit sourceCode r code-with-copy"><code class="sourceCode R"><span><span class="va">basquenpi_data</span> <span class="op">%&gt;%</span> <span class="fu"><a href="https://rdrr.io/r/stats/filter.html">filter</a></span><span class="op">(</span><span class="va">RegionNumber</span><span class="op">==</span><span class="fl">5</span><span class="op">)</span> <span class="op">%&gt;%</span> <span class="fu">group_by</span><span class="op">(</span><span class="va">EmbeddedSubject</span>,<span class="va">AgreementMorphology</span><span class="op">)</span> <span class="op">%&gt;%</span> <span class="fu">summarize</span><span class="op">(</span>m_rwrt <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/mean.html">mean</a></span><span class="op">(</span><span class="va">RWRT</span><span class="op">)</span><span class="op">)</span></span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb31"><pre class="downlit sourceCode r code-with-copy"><code class="sourceCode R"><span><span class="va">basquenpi_data</span> <span class="op">%&gt;%</span> <span class="fu"><a href="https://rdrr.io/r/stats/filter.html">filter</a></span><span class="op">(</span><span class="va">RegionNumber</span><span class="op">==</span><span class="fl">5</span><span class="op">)</span> <span class="op">%&gt;%</span> <span class="fu">group_by</span><span class="op">(</span><span class="va">EmbeddedSubject</span>,<span class="va">AgreementMorphology</span><span class="op">)</span> <span class="op">%&gt;%</span> <span class="fu">summarize</span><span class="op">(</span>m_rwrt <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/mean.html">mean</a></span><span class="op">(</span><span class="va">RWRT</span><span class="op">)</span><span class="op">)</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stderr">
-<pre><code>`summarise()` has grouped output by 'EmbeddedSubject'. You can override using
-the `.groups` argument.</code></pre>
+<pre><code>`summarise()` has regrouped the output.
+ℹ Summaries were computed grouped by EmbeddedSubject and AgreementMorphology.
+ℹ Output is grouped by EmbeddedSubject.
+ℹ Use `summarise(.groups = "drop_last")` to silence this message.
+ℹ Use `summarise(.by = c(EmbeddedSubject, AgreementMorphology))` for
+  per-operation grouping (`?dplyr::dplyr_by`) instead.</code></pre>
 </div>
 <div class="cell-output cell-output-stdout">
 <pre><code># A tibble: 4 × 3
@@ -786,10 +772,14 @@ the `.groups` argument.</code></pre>
 </table>
 <p>A similar approach can be followed to calculate the Standard deviations table</p>
 <div class="cell">
-<div class="sourceCode" id="cb34"><pre class="downlit sourceCode r code-with-copy"><code class="sourceCode R"><span><span class="va">basquenpi_data</span> <span class="op">%&gt;%</span> <span class="fu"><a href="https://rdrr.io/r/stats/filter.html">filter</a></span><span class="op">(</span><span class="va">RegionNumber</span><span class="op">==</span><span class="fl">5</span><span class="op">)</span> <span class="op">%&gt;%</span> <span class="fu">group_by</span><span class="op">(</span><span class="va">EmbeddedSubject</span>,<span class="va">AgreementMorphology</span><span class="op">)</span> <span class="op">%&gt;%</span> <span class="fu">summarize</span><span class="op">(</span>sd_rwrt <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/stats/sd.html">sd</a></span><span class="op">(</span><span class="va">RWRT</span><span class="op">)</span><span class="op">)</span></span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb34"><pre class="downlit sourceCode r code-with-copy"><code class="sourceCode R"><span><span class="va">basquenpi_data</span> <span class="op">%&gt;%</span> <span class="fu"><a href="https://rdrr.io/r/stats/filter.html">filter</a></span><span class="op">(</span><span class="va">RegionNumber</span><span class="op">==</span><span class="fl">5</span><span class="op">)</span> <span class="op">%&gt;%</span> <span class="fu">group_by</span><span class="op">(</span><span class="va">EmbeddedSubject</span>,<span class="va">AgreementMorphology</span><span class="op">)</span> <span class="op">%&gt;%</span> <span class="fu">summarize</span><span class="op">(</span>sd_rwrt <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/stats/sd.html">sd</a></span><span class="op">(</span><span class="va">RWRT</span><span class="op">)</span><span class="op">)</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stderr">
-<pre><code>`summarise()` has grouped output by 'EmbeddedSubject'. You can override using
-the `.groups` argument.</code></pre>
+<pre><code>`summarise()` has regrouped the output.
+ℹ Summaries were computed grouped by EmbeddedSubject and AgreementMorphology.
+ℹ Output is grouped by EmbeddedSubject.
+ℹ Use `summarise(.groups = "drop_last")` to silence this message.
+ℹ Use `summarise(.by = c(EmbeddedSubject, AgreementMorphology))` for
+  per-operation grouping (`?dplyr::dplyr_by`) instead.</code></pre>
 </div>
 <div class="cell-output cell-output-stdout">
 <pre><code># A tibble: 4 × 3
@@ -844,9 +834,9 @@ the `.groups` argument.</code></pre>
 </ul>
 <p>We can use the <code><a href="https://rdrr.io/r/base/summary.html">summary()</a></code> function to calculate the 5-point summary.</p>
 <div class="cell">
-<div class="sourceCode" id="cb37"><pre class="downlit sourceCode r code-with-copy"><code class="sourceCode R"><span><span class="va">basquenpi_data_subset</span> <span class="op">&lt;-</span> <span class="va">basquenpi_data</span> <span class="op">%&gt;%</span> <span class="fu"><a href="https://rdrr.io/r/stats/filter.html">filter</a></span><span class="op">(</span> <span class="op">(</span><span class="va">RegionNumber</span> <span class="op">==</span> <span class="fl">5</span><span class="op">)</span> <span class="op">&amp;</span> <span class="op">(</span><span class="va">AgreementMorphology</span><span class="op">==</span><span class="st">"Partitive"</span><span class="op">)</span> <span class="op">&amp;</span><span class="op">(</span><span class="va">EmbeddedSubject</span> <span class="op">==</span> <span class="st">"NP"</span><span class="op">)</span><span class="op">)</span> </span>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb37"><pre class="downlit sourceCode r code-with-copy"><code class="sourceCode R"><span><span class="va">basquenpi_data_subset</span> <span class="op">&lt;-</span> <span class="va">basquenpi_data</span> <span class="op">%&gt;%</span> <span class="fu"><a href="https://rdrr.io/r/stats/filter.html">filter</a></span><span class="op">(</span> <span class="op">(</span><span class="va">RegionNumber</span> <span class="op">==</span> <span class="fl">5</span><span class="op">)</span> <span class="op">&amp;</span> <span class="op">(</span><span class="va">AgreementMorphology</span><span class="op">==</span><span class="st">"Partitive"</span><span class="op">)</span> <span class="op">&amp;</span><span class="op">(</span><span class="va">EmbeddedSubject</span> <span class="op">==</span> <span class="st">"NP"</span><span class="op">)</span><span class="op">)</span> </span>
 <span></span>
-<span><span class="fu"><a href="https://rdrr.io/r/base/summary.html">summary</a></span><span class="op">(</span><span class="va">basquenpi_data_subset</span><span class="op">$</span><span class="va">RSRT</span><span class="op">)</span></span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<span><span class="fu"><a href="https://rdrr.io/r/base/summary.html">summary</a></span><span class="op">(</span><span class="va">basquenpi_data_subset</span><span class="op">$</span><span class="va">RSRT</span><span class="op">)</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
 <pre><code>    Min.  1st Qu.   Median     Mean  3rd Qu.     Max. 
 -495.320  -90.130    0.985   83.313  120.080 3089.090 </code></pre>
@@ -871,8 +861,8 @@ the `.groups` argument.</code></pre>
 <section id="create-a-boxplot-for-rsrt" class="level4"><h4 class="anchored" data-anchor-id="create-a-boxplot-for-rsrt">2.6.1. Create a boxplot for RSRT</h4>
 <p>Produce a <u><strong>boxplot for the RWRT</strong></u> in different conditions reflected in the table of task 2.4: in Region 5, for the conditions Declarative NP, Declarative NPI, Partitive NP, Partitive NPI.</p>
 <div class="cell">
-<div class="sourceCode" id="cb39"><pre class="downlit sourceCode r code-with-copy"><code class="sourceCode R"><span><span class="va">basquenpi_data</span> <span class="op">%&gt;%</span> <span class="fu"><a href="https://rdrr.io/r/stats/filter.html">filter</a></span><span class="op">(</span><span class="va">RegionNumber</span> <span class="op">==</span> <span class="fl">5</span><span class="op">)</span> <span class="op">%&gt;%</span> </span>
-<span>            <span class="fu">ggplot</span><span class="op">(</span><span class="fu">aes</span><span class="op">(</span>x<span class="op">=</span><span class="va">EmbeddedSubject</span>, y<span class="op">=</span> <span class="va">RWRT</span>, fill <span class="op">=</span> <span class="va">AgreementMorphology</span><span class="op">)</span><span class="op">)</span> <span class="op">+</span> <span class="fu">geom_boxplot</span><span class="op">(</span><span class="op">)</span></span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb39"><pre class="downlit sourceCode r code-with-copy"><code class="sourceCode R"><span><span class="va">basquenpi_data</span> <span class="op">%&gt;%</span> <span class="fu"><a href="https://rdrr.io/r/stats/filter.html">filter</a></span><span class="op">(</span><span class="va">RegionNumber</span> <span class="op">==</span> <span class="fl">5</span><span class="op">)</span> <span class="op">%&gt;%</span> </span>
+<span>            <span class="fu">ggplot</span><span class="op">(</span><span class="fu">aes</span><span class="op">(</span>x<span class="op">=</span><span class="va">EmbeddedSubject</span>, y<span class="op">=</span> <span class="va">RWRT</span>, fill <span class="op">=</span> <span class="va">AgreementMorphology</span><span class="op">)</span><span class="op">)</span> <span class="op">+</span> <span class="fu">geom_boxplot</span><span class="op">(</span><span class="op">)</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output-display">
 <div>
 <figure class="figure"><p><img src="assignment2_key_files/figure-html/unnamed-chunk-17-1.png" class="img-fluid figure-img" width="672"></p>
@@ -887,8 +877,8 @@ the `.groups` argument.</code></pre>
 </ul>
 <p>If we plot again the same filtering the data to keep only the points with <code>RWRT &lt; 2500</code> :</p>
 <div class="cell">
-<div class="sourceCode" id="cb40"><pre class="downlit sourceCode r code-with-copy"><code class="sourceCode R"><span><span class="va">basquenpi_data</span> <span class="op">%&gt;%</span> <span class="fu"><a href="https://rdrr.io/r/stats/filter.html">filter</a></span><span class="op">(</span> <span class="op">(</span><span class="va">RegionNumber</span> <span class="op">==</span> <span class="fl">5</span><span class="op">)</span> <span class="op">&amp;</span> <span class="op">(</span><span class="va">RWRT</span> <span class="op">&lt;</span> <span class="fl">2500</span><span class="op">)</span> <span class="op">)</span> <span class="op">%&gt;%</span> </span>
-<span>            <span class="fu">ggplot</span><span class="op">(</span><span class="fu">aes</span><span class="op">(</span>x<span class="op">=</span><span class="va">EmbeddedSubject</span>, y<span class="op">=</span> <span class="va">RWRT</span>, fill <span class="op">=</span> <span class="va">AgreementMorphology</span><span class="op">)</span><span class="op">)</span> <span class="op">+</span> <span class="fu">geom_boxplot</span><span class="op">(</span><span class="op">)</span></span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb40"><pre class="downlit sourceCode r code-with-copy"><code class="sourceCode R"><span><span class="va">basquenpi_data</span> <span class="op">%&gt;%</span> <span class="fu"><a href="https://rdrr.io/r/stats/filter.html">filter</a></span><span class="op">(</span> <span class="op">(</span><span class="va">RegionNumber</span> <span class="op">==</span> <span class="fl">5</span><span class="op">)</span> <span class="op">&amp;</span> <span class="op">(</span><span class="va">RWRT</span> <span class="op">&lt;</span> <span class="fl">2500</span><span class="op">)</span> <span class="op">)</span> <span class="op">%&gt;%</span> </span>
+<span>            <span class="fu">ggplot</span><span class="op">(</span><span class="fu">aes</span><span class="op">(</span>x<span class="op">=</span><span class="va">EmbeddedSubject</span>, y<span class="op">=</span> <span class="va">RWRT</span>, fill <span class="op">=</span> <span class="va">AgreementMorphology</span><span class="op">)</span><span class="op">)</span> <span class="op">+</span> <span class="fu">geom_boxplot</span><span class="op">(</span><span class="op">)</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output-display">
 <div>
 <figure class="figure"><p><img src="assignment2_key_files/figure-html/unnamed-chunk-18-1.png" class="img-fluid figure-img" width="672"></p>
@@ -902,8 +892,8 @@ the `.groups` argument.</code></pre>
 <li><p>This plot allows a clear comparison between the different levels of <code>AgreementMorphology</code>, but what is we wanted to compare NPI vs NP within each level of <code>AgreementMorphology</code><em>?</em> We can exchange the variables between <code>x</code> and the <code>fill</code> arguments.</p></li>
 </ul>
 <div class="cell">
-<div class="sourceCode" id="cb41"><pre class="downlit sourceCode r code-with-copy"><code class="sourceCode R"><span><span class="va">basquenpi_data</span> <span class="op">%&gt;%</span> <span class="fu"><a href="https://rdrr.io/r/stats/filter.html">filter</a></span><span class="op">(</span> <span class="op">(</span><span class="va">RegionNumber</span> <span class="op">==</span> <span class="fl">5</span><span class="op">)</span> <span class="op">&amp;</span> <span class="op">(</span><span class="va">RWRT</span> <span class="op">&lt;</span> <span class="fl">2500</span><span class="op">)</span> <span class="op">)</span> <span class="op">%&gt;%</span> </span>
-<span>            <span class="fu">ggplot</span><span class="op">(</span><span class="fu">aes</span><span class="op">(</span>x<span class="op">=</span><span class="va">AgreementMorphology</span>, y<span class="op">=</span> <span class="va">RWRT</span>, fill <span class="op">=</span> <span class="va">EmbeddedSubject</span><span class="op">)</span><span class="op">)</span> <span class="op">+</span> <span class="fu">geom_boxplot</span><span class="op">(</span><span class="op">)</span></span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb41"><pre class="downlit sourceCode r code-with-copy"><code class="sourceCode R"><span><span class="va">basquenpi_data</span> <span class="op">%&gt;%</span> <span class="fu"><a href="https://rdrr.io/r/stats/filter.html">filter</a></span><span class="op">(</span> <span class="op">(</span><span class="va">RegionNumber</span> <span class="op">==</span> <span class="fl">5</span><span class="op">)</span> <span class="op">&amp;</span> <span class="op">(</span><span class="va">RWRT</span> <span class="op">&lt;</span> <span class="fl">2500</span><span class="op">)</span> <span class="op">)</span> <span class="op">%&gt;%</span> </span>
+<span>            <span class="fu">ggplot</span><span class="op">(</span><span class="fu">aes</span><span class="op">(</span>x<span class="op">=</span><span class="va">AgreementMorphology</span>, y<span class="op">=</span> <span class="va">RWRT</span>, fill <span class="op">=</span> <span class="va">EmbeddedSubject</span><span class="op">)</span><span class="op">)</span> <span class="op">+</span> <span class="fu">geom_boxplot</span><span class="op">(</span><span class="op">)</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output-display">
 <div>
 <figure class="figure"><p><img src="assignment2_key_files/figure-html/unnamed-chunk-19-1.png" class="img-fluid figure-img" width="672"></p>
@@ -915,8 +905,8 @@ the `.groups` argument.</code></pre>
 </h4>
 <p>As in the previous section, we create now the boxplot for <code>RSRT</code> as follows:</p>
 <div class="cell">
-<div class="sourceCode" id="cb42"><pre class="downlit sourceCode r code-with-copy"><code class="sourceCode R"><span><span class="va">basquenpi_data</span> <span class="op">%&gt;%</span> <span class="fu"><a href="https://rdrr.io/r/stats/filter.html">filter</a></span><span class="op">(</span><span class="va">RegionNumber</span> <span class="op">==</span> <span class="fl">5</span><span class="op">)</span> <span class="op">%&gt;%</span> </span>
-<span>            <span class="fu">ggplot</span><span class="op">(</span><span class="fu">aes</span><span class="op">(</span>x<span class="op">=</span><span class="va">EmbeddedSubject</span>, y<span class="op">=</span> <span class="va">RSRT</span>, fill <span class="op">=</span> <span class="va">AgreementMorphology</span><span class="op">)</span><span class="op">)</span> <span class="op">+</span> <span class="fu">geom_boxplot</span><span class="op">(</span><span class="op">)</span></span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb42"><pre class="downlit sourceCode r code-with-copy"><code class="sourceCode R"><span><span class="va">basquenpi_data</span> <span class="op">%&gt;%</span> <span class="fu"><a href="https://rdrr.io/r/stats/filter.html">filter</a></span><span class="op">(</span><span class="va">RegionNumber</span> <span class="op">==</span> <span class="fl">5</span><span class="op">)</span> <span class="op">%&gt;%</span> </span>
+<span>            <span class="fu">ggplot</span><span class="op">(</span><span class="fu">aes</span><span class="op">(</span>x<span class="op">=</span><span class="va">EmbeddedSubject</span>, y<span class="op">=</span> <span class="va">RSRT</span>, fill <span class="op">=</span> <span class="va">AgreementMorphology</span><span class="op">)</span><span class="op">)</span> <span class="op">+</span> <span class="fu">geom_boxplot</span><span class="op">(</span><span class="op">)</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output-display">
 <div>
 <figure class="figure"><p><img src="assignment2_key_files/figure-html/unnamed-chunk-20-1.png" class="img-fluid figure-img" width="672"></p>
@@ -926,8 +916,8 @@ the `.groups` argument.</code></pre>
 </div>
 <p>Again if we filter the data with a RWRT &lt; 2500</p>
 <div class="cell">
-<div class="sourceCode" id="cb43"><pre class="downlit sourceCode r code-with-copy"><code class="sourceCode R"><span><span class="va">basquenpi_data</span> <span class="op">%&gt;%</span> <span class="fu"><a href="https://rdrr.io/r/stats/filter.html">filter</a></span><span class="op">(</span> <span class="op">(</span><span class="va">RegionNumber</span> <span class="op">==</span> <span class="fl">5</span><span class="op">)</span> <span class="op">&amp;</span> <span class="op">(</span><span class="va">RWRT</span> <span class="op">&lt;</span> <span class="fl">2500</span><span class="op">)</span> <span class="op">)</span> <span class="op">%&gt;%</span> </span>
-<span>            <span class="fu">ggplot</span><span class="op">(</span><span class="fu">aes</span><span class="op">(</span>x<span class="op">=</span><span class="va">EmbeddedSubject</span>, y<span class="op">=</span> <span class="va">RSRT</span>, fill <span class="op">=</span> <span class="va">AgreementMorphology</span><span class="op">)</span><span class="op">)</span> <span class="op">+</span> <span class="fu">geom_boxplot</span><span class="op">(</span><span class="op">)</span></span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb43"><pre class="downlit sourceCode r code-with-copy"><code class="sourceCode R"><span><span class="va">basquenpi_data</span> <span class="op">%&gt;%</span> <span class="fu"><a href="https://rdrr.io/r/stats/filter.html">filter</a></span><span class="op">(</span> <span class="op">(</span><span class="va">RegionNumber</span> <span class="op">==</span> <span class="fl">5</span><span class="op">)</span> <span class="op">&amp;</span> <span class="op">(</span><span class="va">RWRT</span> <span class="op">&lt;</span> <span class="fl">2500</span><span class="op">)</span> <span class="op">)</span> <span class="op">%&gt;%</span> </span>
+<span>            <span class="fu">ggplot</span><span class="op">(</span><span class="fu">aes</span><span class="op">(</span>x<span class="op">=</span><span class="va">EmbeddedSubject</span>, y<span class="op">=</span> <span class="va">RSRT</span>, fill <span class="op">=</span> <span class="va">AgreementMorphology</span><span class="op">)</span><span class="op">)</span> <span class="op">+</span> <span class="fu">geom_boxplot</span><span class="op">(</span><span class="op">)</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output-display">
 <div>
 <figure class="figure"><p><img src="assignment2_key_files/figure-html/unnamed-chunk-21-1.png" class="img-fluid figure-img" width="672"></p>
@@ -943,8 +933,8 @@ the `.groups` argument.</code></pre>
 <p>To check the distribution of the data, we saw in the lecture that a Quantile-Quantile Plot (qqplot) can be used. The function <code><a href="https://rdrr.io/r/stats/qqnorm.html">qqplot()</a></code> is generic and compares some data with any type of distribution. To compare your data with a normal distribution and check normality, you can use <code><a href="https://rdrr.io/r/stats/Normal.html">qnorm()</a></code>.</p>
 <p>We generate the Quartile-Quartile plot for RWRT using the command below</p>
 <div class="cell">
-<div class="sourceCode" id="cb44"><pre class="downlit sourceCode r code-with-copy"><code class="sourceCode R"><span><span class="fu"><a href="https://rdrr.io/r/stats/qqnorm.html">qqnorm</a></span><span class="op">(</span><span class="va">basquenpi_data</span><span class="op">$</span><span class="va">RWRT</span><span class="op">)</span></span>
-<span><span class="fu"><a href="https://rdrr.io/r/stats/qqnorm.html">qqline</a></span><span class="op">(</span><span class="va">basquenpi_data</span><span class="op">$</span><span class="va">RWRT</span>, col <span class="op">=</span> <span class="st">'red'</span>,lty<span class="op">=</span><span class="st">'dashed'</span><span class="op">)</span></span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb44"><pre class="downlit sourceCode r code-with-copy"><code class="sourceCode R"><span><span class="fu"><a href="https://rdrr.io/r/stats/qqnorm.html">qqnorm</a></span><span class="op">(</span><span class="va">basquenpi_data</span><span class="op">$</span><span class="va">RWRT</span><span class="op">)</span></span>
+<span><span class="fu"><a href="https://rdrr.io/r/stats/qqnorm.html">qqline</a></span><span class="op">(</span><span class="va">basquenpi_data</span><span class="op">$</span><span class="va">RWRT</span>, col <span class="op">=</span> <span class="st">'red'</span>,lty<span class="op">=</span><span class="st">'dashed'</span><span class="op">)</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output-display">
 <div>
 <figure class="figure"><p><img src="assignment2_key_files/figure-html/unnamed-chunk-22-1.png" class="img-fluid figure-img" width="672"></p>
@@ -968,9 +958,9 @@ Note
 </div>
 <p>For comparison, let’s look at the q-q plot for the filtered data</p>
 <div class="cell">
-<div class="sourceCode" id="cb45"><pre class="downlit sourceCode r code-with-copy"><code class="sourceCode R"><span><span class="va">basquenpi_data_filtered</span> <span class="op">&lt;-</span> <span class="va">basquenpi_data</span> <span class="op">%&gt;%</span> <span class="fu"><a href="https://rdrr.io/r/stats/filter.html">filter</a></span><span class="op">(</span><span class="va">RWRT</span><span class="op">&lt;</span><span class="fl">2500</span><span class="op">)</span></span>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb45"><pre class="downlit sourceCode r code-with-copy"><code class="sourceCode R"><span><span class="va">basquenpi_data_filtered</span> <span class="op">&lt;-</span> <span class="va">basquenpi_data</span> <span class="op">%&gt;%</span> <span class="fu"><a href="https://rdrr.io/r/stats/filter.html">filter</a></span><span class="op">(</span><span class="va">RWRT</span><span class="op">&lt;</span><span class="fl">2500</span><span class="op">)</span></span>
 <span><span class="fu"><a href="https://rdrr.io/r/stats/qqnorm.html">qqnorm</a></span><span class="op">(</span><span class="va">basquenpi_data_filtered</span><span class="op">$</span><span class="va">RWRT</span><span class="op">)</span></span>
-<span><span class="fu"><a href="https://rdrr.io/r/stats/qqnorm.html">qqline</a></span><span class="op">(</span><span class="va">basquenpi_data</span><span class="op">$</span><span class="va">RWRT</span>, col <span class="op">=</span> <span class="st">'red'</span>,lty<span class="op">=</span><span class="st">'dashed'</span><span class="op">)</span></span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<span><span class="fu"><a href="https://rdrr.io/r/stats/qqnorm.html">qqline</a></span><span class="op">(</span><span class="va">basquenpi_data</span><span class="op">$</span><span class="va">RWRT</span>, col <span class="op">=</span> <span class="st">'red'</span>,lty<span class="op">=</span><span class="st">'dashed'</span><span class="op">)</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output-display">
 <div>
 <figure class="figure"><p><img src="assignment2_key_files/figure-html/unnamed-chunk-23-1.png" class="img-fluid figure-img" width="672"></p>
@@ -998,14 +988,19 @@ Warning
 </div>
 <p>We can generate the requested output with the following code line:</p>
 <div class="cell">
-<div class="sourceCode" id="cb46"><pre class="downlit sourceCode r code-with-copy"><code class="sourceCode R"><span><span class="va">basquenpi_data_summary</span> <span class="op">&lt;-</span> <span class="va">dfBasqueNPI</span> <span class="op">%&gt;%</span> <span class="fu"><a href="https://rdrr.io/r/stats/filter.html">filter</a></span><span class="op">(</span><span class="va">EXPT</span> <span class="op">==</span> <span class="st">"basquenpi"</span><span class="op">)</span> <span class="op">%&gt;%</span>   <span class="co">#filter the data</span></span>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb46"><pre class="downlit sourceCode r code-with-copy"><code class="sourceCode R"><span><span class="va">basquenpi_data_summary</span> <span class="op">&lt;-</span> <span class="va">dfBasqueNPI</span> <span class="op">%&gt;%</span> <span class="fu"><a href="https://rdrr.io/r/stats/filter.html">filter</a></span><span class="op">(</span><span class="va">EXPT</span> <span class="op">==</span> <span class="st">"basquenpi"</span><span class="op">)</span> <span class="op">%&gt;%</span>   <span class="co">#filter the data</span></span>
 <span>              <span class="fu">group_by</span><span class="op">(</span><span class="va">EmbeddedSubject</span>,<span class="va">AgreementMorphology</span>, <span class="va">RegionNumber</span><span class="op">)</span> <span class="op">%&gt;%</span> <span class="co">#apply a grouping</span></span>
-<span>              <span class="fu">summarize</span><span class="op">(</span>mean_rt <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/mean.html">mean</a></span><span class="op">(</span><span class="va">RWRT</span><span class="op">)</span>, sd_rt<span class="op">=</span><span class="fu"><a href="https://rdrr.io/r/stats/sd.html">sd</a></span><span class="op">(</span><span class="va">RWRT</span><span class="op">)</span>, mean_rs <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/mean.html">mean</a></span><span class="op">(</span><span class="va">RSRT</span><span class="op">)</span>, sd_rs<span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/stats/sd.html">sd</a></span><span class="op">(</span><span class="va">RSRT</span><span class="op">)</span><span class="op">)</span></span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<span>              <span class="fu">summarize</span><span class="op">(</span>mean_rt <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/mean.html">mean</a></span><span class="op">(</span><span class="va">RWRT</span><span class="op">)</span>, sd_rt<span class="op">=</span><span class="fu"><a href="https://rdrr.io/r/stats/sd.html">sd</a></span><span class="op">(</span><span class="va">RWRT</span><span class="op">)</span>, mean_rs <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/mean.html">mean</a></span><span class="op">(</span><span class="va">RSRT</span><span class="op">)</span>, sd_rs<span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/stats/sd.html">sd</a></span><span class="op">(</span><span class="va">RSRT</span><span class="op">)</span><span class="op">)</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stderr">
-<pre><code>`summarise()` has grouped output by 'EmbeddedSubject', 'AgreementMorphology'.
-You can override using the `.groups` argument.</code></pre>
+<pre><code>`summarise()` has regrouped the output.
+ℹ Summaries were computed grouped by EmbeddedSubject, AgreementMorphology, and
+  RegionNumber.
+ℹ Output is grouped by EmbeddedSubject and AgreementMorphology.
+ℹ Use `summarise(.groups = "drop_last")` to silence this message.
+ℹ Use `summarise(.by = c(EmbeddedSubject, AgreementMorphology, RegionNumber))`
+  for per-operation grouping (`?dplyr::dplyr_by`) instead.</code></pre>
 </div>
-<div class="sourceCode" id="cb48"><pre class="downlit sourceCode r code-with-copy"><code class="sourceCode R"><span><span class="fu"><a href="https://rdrr.io/r/utils/head.html">head</a></span><span class="op">(</span><span class="va">basquenpi_data_summary</span>,<span class="fl">20</span><span class="op">)</span></span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb48"><pre class="downlit sourceCode r code-with-copy"><code class="sourceCode R"><span><span class="fu"><a href="https://rdrr.io/r/utils/head.html">head</a></span><span class="op">(</span><span class="va">basquenpi_data_summary</span>,<span class="fl">20</span><span class="op">)</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
 <pre><code># A tibble: 20 × 7
 # Groups:   EmbeddedSubject, AgreementMorphology [2]
@@ -1038,12 +1033,12 @@ You can override using the `.groups` argument.</code></pre>
 <p>We present below the step-by-step code to build up the plot, and at the end we put it all together in a single code line.</p>
 <p>From the dataframe created in <a href="#3b2">task 3.2</a> first we select the subset of cases where <em><code>EmbeddedSubject==NP</code></em></p>
 <div class="cell">
-<div class="sourceCode" id="cb50"><pre class="downlit sourceCode r code-with-copy"><code class="sourceCode R"><span><span class="va">basque_npi_summary_NP</span> <span class="op">&lt;-</span> <span class="va">basquenpi_data_summary</span> <span class="op">%&gt;%</span> <span class="fu"><a href="https://rdrr.io/r/stats/filter.html">filter</a></span><span class="op">(</span><span class="va">EmbeddedSubject</span><span class="op">==</span><span class="st">"NP"</span><span class="op">)</span></span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb50"><pre class="downlit sourceCode r code-with-copy"><code class="sourceCode R"><span><span class="va">basque_npi_summary_NP</span> <span class="op">&lt;-</span> <span class="va">basquenpi_data_summary</span> <span class="op">%&gt;%</span> <span class="fu"><a href="https://rdrr.io/r/stats/filter.html">filter</a></span><span class="op">(</span><span class="va">EmbeddedSubject</span><span class="op">==</span><span class="st">"NP"</span><span class="op">)</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
 <p>First step is to create a <em>definition</em> for a plot. With the command below, we create a plot based on the data in <code>basque_npi_summary_NP</code> and <em>save</em> the plot definition in a variable called p.&nbsp;Typing the name of the variable shows the information from the plot as we build it.</p>
 <div class="cell">
-<div class="sourceCode" id="cb51"><pre class="downlit sourceCode r code-with-copy"><code class="sourceCode R"><span><span class="va">p</span><span class="op">&lt;-</span><span class="fu">ggplot</span><span class="op">(</span><span class="va">basque_npi_summary_NP</span><span class="op">)</span> </span>
-<span><span class="va">p</span></span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb51"><pre class="downlit sourceCode r code-with-copy"><code class="sourceCode R"><span><span class="va">p</span><span class="op">&lt;-</span><span class="fu">ggplot</span><span class="op">(</span><span class="va">basque_npi_summary_NP</span><span class="op">)</span> </span>
+<span><span class="va">p</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output-display">
 <div>
 <figure class="figure"><p><img src="assignment2_key_files/figure-html/unnamed-chunk-26-1.png" class="img-fluid figure-img" width="672"></p>
@@ -1053,8 +1048,8 @@ You can override using the `.groups` argument.</code></pre>
 </div>
 <p>At this point, nothing is shown, because we only specified that we will make a plot based on the data. The next step is to add the <em>Aesthetics</em>. This specifies what data the plot will use:</p>
 <div class="cell">
-<div class="sourceCode" id="cb52"><pre class="downlit sourceCode r code-with-copy"><code class="sourceCode R"><span><span class="va">p</span><span class="op">&lt;-</span><span class="va">p</span><span class="op">+</span><span class="fu">aes</span><span class="op">(</span>x<span class="op">=</span><span class="va">RegionNumber</span>, y<span class="op">=</span><span class="va">mean_rt</span><span class="op">)</span> </span>
-<span><span class="va">p</span></span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb52"><pre class="downlit sourceCode r code-with-copy"><code class="sourceCode R"><span><span class="va">p</span><span class="op">&lt;-</span><span class="va">p</span><span class="op">+</span><span class="fu">aes</span><span class="op">(</span>x<span class="op">=</span><span class="va">RegionNumber</span>, y<span class="op">=</span><span class="va">mean_rt</span><span class="op">)</span> </span>
+<span><span class="va">p</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output-display">
 <div>
 <figure class="figure"><p><img src="assignment2_key_files/figure-html/unnamed-chunk-27-1.png" class="img-fluid figure-img" width="672"></p>
@@ -1065,7 +1060,7 @@ You can override using the `.groups` argument.</code></pre>
 <p>With the command above, we informed that we will plot the <em><code>mean_rt</code></em> as a function of the <em><code>RegionNumber</code></em>. Still nothing is displayed, because we haven’t said yet how we plot it (lines, points, bars, etc). As you can see, we don’t need to provide in the commad the name of the variable containing the columns <em><code>mean_rt</code></em> and <em><code>RegionNumber</code></em>, because <code>p</code> <em>knows</em> which is the underlying data of the graph.</p>
 <p>With the next command, we specify that we want to have a line using <code>geom_line()</code>, where each type of line corresponds one of the levels of <code>AgreementMorphology</code></p>
 <div class="cell">
-<div class="sourceCode" id="cb53"><pre class="downlit sourceCode r code-with-copy"><code class="sourceCode R"><span><span class="va">p</span><span class="op">+</span><span class="fu">geom_line</span><span class="op">(</span><span class="fu">aes</span><span class="op">(</span>linetype<span class="op">=</span><span class="va">AgreementMorphology</span><span class="op">)</span><span class="op">)</span></span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb53"><pre class="downlit sourceCode r code-with-copy"><code class="sourceCode R"><span><span class="va">p</span><span class="op">+</span><span class="fu">geom_line</span><span class="op">(</span><span class="fu">aes</span><span class="op">(</span>linetype<span class="op">=</span><span class="va">AgreementMorphology</span><span class="op">)</span><span class="op">)</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output-display">
 <div>
 <figure class="figure"><p><img src="assignment2_key_files/figure-html/unnamed-chunk-28-1.png" class="img-fluid figure-img" width="672"></p>
@@ -1076,7 +1071,7 @@ You can override using the `.groups` argument.</code></pre>
 <p>Now, as you can see we get a graph!</p>
 <p>On purpose, I did not saved the result back in the <em><code>p</code></em> variable, to illustrate a point. What if we wanted to have instead a barchart? We just call <em><code>geom_bar()</code></em> instead.</p>
 <div class="cell">
-<div class="sourceCode" id="cb54"><pre class="downlit sourceCode r code-with-copy"><code class="sourceCode R"><span><span class="va">p</span><span class="op">+</span><span class="fu">geom_bar</span><span class="op">(</span>stat<span class="op">=</span><span class="st">"identity"</span>,<span class="fu">aes</span><span class="op">(</span>fill<span class="op">=</span><span class="va">AgreementMorphology</span><span class="op">)</span>,position<span class="op">=</span><span class="fu">position_dodge</span><span class="op">(</span><span class="op">)</span> <span class="op">)</span></span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb54"><pre class="downlit sourceCode r code-with-copy"><code class="sourceCode R"><span><span class="va">p</span><span class="op">+</span><span class="fu">geom_bar</span><span class="op">(</span>stat<span class="op">=</span><span class="st">"identity"</span>,<span class="fu">aes</span><span class="op">(</span>fill<span class="op">=</span><span class="va">AgreementMorphology</span><span class="op">)</span>,position<span class="op">=</span><span class="fu">position_dodge</span><span class="op">(</span><span class="op">)</span> <span class="op">)</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output-display">
 <div>
 <figure class="figure"><p><img src="assignment2_key_files/figure-html/unnamed-chunk-29-1.png" class="img-fluid figure-img" width="672"></p>
@@ -1086,9 +1081,9 @@ You can override using the `.groups` argument.</code></pre>
 </div>
 <p>Coming back to our example, let’s add data points to the chart using <code>geom_point()</code>, where each point shape is also dependent on the level of <code>Agreement Morphology</code>.</p>
 <div class="cell">
-<div class="sourceCode" id="cb55"><pre class="downlit sourceCode r code-with-copy"><code class="sourceCode R"><span><span class="va">p</span><span class="op">&lt;-</span><span class="va">p</span> <span class="op">+</span> <span class="fu">geom_line</span><span class="op">(</span><span class="fu">aes</span><span class="op">(</span>linetype<span class="op">=</span><span class="va">AgreementMorphology</span><span class="op">)</span><span class="op">)</span><span class="op">+</span></span>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb55"><pre class="downlit sourceCode r code-with-copy"><code class="sourceCode R"><span><span class="va">p</span><span class="op">&lt;-</span><span class="va">p</span> <span class="op">+</span> <span class="fu">geom_line</span><span class="op">(</span><span class="fu">aes</span><span class="op">(</span>linetype<span class="op">=</span><span class="va">AgreementMorphology</span><span class="op">)</span><span class="op">)</span><span class="op">+</span></span>
 <span>       <span class="fu">geom_point</span><span class="op">(</span><span class="fu">aes</span><span class="op">(</span>shape<span class="op">=</span><span class="va">AgreementMorphology</span><span class="op">)</span><span class="op">)</span> </span>
-<span><span class="va">p</span></span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<span><span class="va">p</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output-display">
 <div>
 <figure class="figure"><p><img src="assignment2_key_files/figure-html/unnamed-chunk-30-1.png" class="img-fluid figure-img" width="672"></p>
@@ -1098,8 +1093,8 @@ You can override using the `.groups` argument.</code></pre>
 </div>
 <p>We have now all the information we wanted in the chart and stored in the variable <em><code>p</code></em>. For the axis, the <code>RegionNumber</code> only makes sense as a discrete value. The command below adds information on the x scale, defining it a continuous with values in a sequence from 1 to 10 in steps of 1.</p>
 <div class="cell">
-<div class="sourceCode" id="cb56"><pre class="downlit sourceCode r code-with-copy"><code class="sourceCode R"><span><span class="va">p</span> <span class="op">&lt;-</span> <span class="va">p</span> <span class="op">+</span> <span class="fu">scale_x_continuous</span><span class="op">(</span>breaks <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/seq.html">seq</a></span><span class="op">(</span><span class="fl">1</span>,<span class="fl">10</span>,<span class="fl">1</span><span class="op">)</span><span class="op">)</span> </span>
-<span><span class="va">p</span></span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb56"><pre class="downlit sourceCode r code-with-copy"><code class="sourceCode R"><span><span class="va">p</span> <span class="op">&lt;-</span> <span class="va">p</span> <span class="op">+</span> <span class="fu">scale_x_continuous</span><span class="op">(</span>breaks <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/seq.html">seq</a></span><span class="op">(</span><span class="fl">1</span>,<span class="fl">10</span>,<span class="fl">1</span><span class="op">)</span><span class="op">)</span> </span>
+<span><span class="va">p</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output-display">
 <div>
 <figure class="figure"><p><img src="assignment2_key_files/figure-html/unnamed-chunk-31-1.png" class="img-fluid figure-img" width="672"></p>
@@ -1109,7 +1104,7 @@ You can override using the `.groups` argument.</code></pre>
 </div>
 <p>The last step is to complete the <em>decorations</em> of the graph. We can do that using a number of functions from the <code>ggplot2</code> library.</p>
 <div class="cell">
-<div class="sourceCode" id="cb57"><pre class="downlit sourceCode r code-with-copy"><code class="sourceCode R"><span><span class="va">p</span> <span class="op">+</span> <span class="fu">scale_color_grey</span><span class="op">(</span><span class="op">)</span> <span class="op">+</span> <span class="fu">theme_classic</span><span class="op">(</span><span class="op">)</span></span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb57"><pre class="downlit sourceCode r code-with-copy"><code class="sourceCode R"><span><span class="va">p</span> <span class="op">+</span> <span class="fu">scale_color_grey</span><span class="op">(</span><span class="op">)</span> <span class="op">+</span> <span class="fu">theme_classic</span><span class="op">(</span><span class="op">)</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output-display">
 <div>
 <figure class="figure"><p><img src="assignment2_key_files/figure-html/unnamed-chunk-32-1.png" class="img-fluid figure-img" width="672"></p>
@@ -1120,7 +1115,7 @@ You can override using the `.groups` argument.</code></pre>
 <p>This is the plot requested to reproduce.</p>
 <p>If we put the code together, we could do the following</p>
 <div class="cell">
-<div class="sourceCode" id="cb58"><pre class="downlit sourceCode r code-with-copy"><code class="sourceCode R"><span><span class="va">p</span> <span class="op">&lt;-</span> <span class="va">basquenpi_data_summary</span> <span class="op">%&gt;%</span> <span class="fu"><a href="https://rdrr.io/r/stats/filter.html">filter</a></span><span class="op">(</span><span class="va">EmbeddedSubject</span><span class="op">==</span><span class="st">"NP"</span><span class="op">)</span> <span class="op">%&gt;%</span></span>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb58"><pre class="downlit sourceCode r code-with-copy"><code class="sourceCode R"><span><span class="va">p</span> <span class="op">&lt;-</span> <span class="va">basquenpi_data_summary</span> <span class="op">%&gt;%</span> <span class="fu"><a href="https://rdrr.io/r/stats/filter.html">filter</a></span><span class="op">(</span><span class="va">EmbeddedSubject</span><span class="op">==</span><span class="st">"NP"</span><span class="op">)</span> <span class="op">%&gt;%</span></span>
 <span>                                <span class="fu">ggplot</span><span class="op">(</span><span class="fu">aes</span><span class="op">(</span>x <span class="op">=</span> <span class="va">RegionNumber</span>, y <span class="op">=</span> <span class="va">mean_rt</span><span class="op">)</span><span class="op">)</span> <span class="op">+</span></span>
 <span>                                <span class="fu">geom_line</span><span class="op">(</span><span class="fu">aes</span><span class="op">(</span>linetype<span class="op">=</span><span class="va">AgreementMorphology</span><span class="op">)</span><span class="op">)</span> <span class="op">+</span> </span>
 <span>                                <span class="fu">geom_point</span><span class="op">(</span><span class="fu">aes</span><span class="op">(</span>shape<span class="op">=</span><span class="va">AgreementMorphology</span><span class="op">)</span><span class="op">)</span> <span class="op">+</span></span>
@@ -1128,7 +1123,7 @@ You can override using the `.groups` argument.</code></pre>
 <span>                                <span class="fu">scale_color_grey</span><span class="op">(</span><span class="op">)</span> <span class="op">+</span> </span>
 <span>                                <span class="fu">theme_classic</span><span class="op">(</span><span class="op">)</span> </span>
 <span></span>
-<span><span class="va">p</span></span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<span><span class="va">p</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output-display">
 <div>
 <figure class="figure"><p><img src="assignment2_key_files/figure-html/unnamed-chunk-33-1.png" class="img-fluid figure-img" width="672"></p>
@@ -1156,22 +1151,27 @@ Note
 <p><span class="math inline">\(SE = \frac{\sigma_{\bar{X}}}{\sqrt{n}}\)</span></p>
 <p>First, let’s modify the summary variable to also calculate the SE in the variables <code>se_rt</code> and <code>se_rs</code></p>
 <div class="cell">
-<div class="sourceCode" id="cb59"><pre class="downlit sourceCode r code-with-copy"><code class="sourceCode R"><span><span class="va">basquenpi_data_summary_new</span> <span class="op">&lt;-</span> <span class="va">dfBasqueNPI</span> <span class="op">%&gt;%</span> <span class="fu"><a href="https://rdrr.io/r/stats/filter.html">filter</a></span><span class="op">(</span><span class="va">EXPT</span> <span class="op">==</span> <span class="st">"basquenpi"</span><span class="op">)</span> <span class="op">%&gt;%</span>   <span class="co">#filter the data</span></span>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb59"><pre class="downlit sourceCode r code-with-copy"><code class="sourceCode R"><span><span class="va">basquenpi_data_summary_new</span> <span class="op">&lt;-</span> <span class="va">dfBasqueNPI</span> <span class="op">%&gt;%</span> <span class="fu"><a href="https://rdrr.io/r/stats/filter.html">filter</a></span><span class="op">(</span><span class="va">EXPT</span> <span class="op">==</span> <span class="st">"basquenpi"</span><span class="op">)</span> <span class="op">%&gt;%</span>   <span class="co">#filter the data</span></span>
 <span>                            <span class="fu">group_by</span><span class="op">(</span><span class="va">EmbeddedSubject</span>,<span class="va">AgreementMorphology</span>, <span class="va">RegionNumber</span><span class="op">)</span> <span class="op">%&gt;%</span>       </span>
 <span>                            <span class="fu">summarize</span><span class="op">(</span> mean_rt <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/mean.html">mean</a></span><span class="op">(</span><span class="va">RWRT</span><span class="op">)</span>, </span>
 <span>                                       sd_rt<span class="op">=</span><span class="fu"><a href="https://rdrr.io/r/stats/sd.html">sd</a></span><span class="op">(</span><span class="va">RWRT</span><span class="op">)</span>, </span>
 <span>                                       se_rt <span class="op">=</span> <span class="va">sd_rt</span><span class="op">/</span><span class="fu"><a href="https://rdrr.io/r/base/MathFun.html">sqrt</a></span><span class="op">(</span><span class="fu">n</span><span class="op">(</span><span class="op">)</span><span class="op">)</span>, </span>
 <span>                                       mean_rs <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/mean.html">mean</a></span><span class="op">(</span><span class="va">RSRT</span><span class="op">)</span>, </span>
 <span>                                       sd_rs<span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/stats/sd.html">sd</a></span><span class="op">(</span><span class="va">RSRT</span><span class="op">)</span>, </span>
-<span>                                       se_rs <span class="op">=</span> <span class="va">sd_rs</span><span class="op">/</span><span class="fu"><a href="https://rdrr.io/r/base/MathFun.html">sqrt</a></span><span class="op">(</span><span class="fu">n</span><span class="op">(</span><span class="op">)</span><span class="op">)</span><span class="op">)</span></span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<span>                                       se_rs <span class="op">=</span> <span class="va">sd_rs</span><span class="op">/</span><span class="fu"><a href="https://rdrr.io/r/base/MathFun.html">sqrt</a></span><span class="op">(</span><span class="fu">n</span><span class="op">(</span><span class="op">)</span><span class="op">)</span><span class="op">)</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stderr">
-<pre><code>`summarise()` has grouped output by 'EmbeddedSubject', 'AgreementMorphology'.
-You can override using the `.groups` argument.</code></pre>
+<pre><code>`summarise()` has regrouped the output.
+ℹ Summaries were computed grouped by EmbeddedSubject, AgreementMorphology, and
+  RegionNumber.
+ℹ Output is grouped by EmbeddedSubject and AgreementMorphology.
+ℹ Use `summarise(.groups = "drop_last")` to silence this message.
+ℹ Use `summarise(.by = c(EmbeddedSubject, AgreementMorphology, RegionNumber))`
+  for per-operation grouping (`?dplyr::dplyr_by`) instead.</code></pre>
 </div>
 </div>
 <p>In our plot, we want to display for every category an error bar. This can be done with the <code>ggplot</code> function <code>geom_errorbar()</code>. That function has two main arguments to specify the range of the error bar: <code>ymin</code> and <code>ymax</code> . The values of the error bars are <span class="math inline">\(\overline{X}\pm SE\)</span></p>
 <div class="cell">
-<div class="sourceCode" id="cb61"><pre class="downlit sourceCode r code-with-copy"><code class="sourceCode R"><span><span class="va">p</span> <span class="op">&lt;-</span> <span class="va">basquenpi_data_summary_new</span> <span class="op">%&gt;%</span> <span class="fu"><a href="https://rdrr.io/r/stats/filter.html">filter</a></span><span class="op">(</span><span class="va">EmbeddedSubject</span><span class="op">==</span><span class="st">"NP"</span><span class="op">)</span> <span class="op">%&gt;%</span></span>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb61"><pre class="downlit sourceCode r code-with-copy"><code class="sourceCode R"><span><span class="va">p</span> <span class="op">&lt;-</span> <span class="va">basquenpi_data_summary_new</span> <span class="op">%&gt;%</span> <span class="fu"><a href="https://rdrr.io/r/stats/filter.html">filter</a></span><span class="op">(</span><span class="va">EmbeddedSubject</span><span class="op">==</span><span class="st">"NP"</span><span class="op">)</span> <span class="op">%&gt;%</span></span>
 <span>          <span class="fu">ggplot</span><span class="op">(</span><span class="fu">aes</span><span class="op">(</span>x <span class="op">=</span> <span class="va">RegionNumber</span>, y <span class="op">=</span> <span class="va">mean_rt</span><span class="op">)</span><span class="op">)</span> <span class="op">+</span></span>
 <span>          <span class="fu">geom_line</span><span class="op">(</span><span class="fu">aes</span><span class="op">(</span>linetype<span class="op">=</span><span class="va">AgreementMorphology</span><span class="op">)</span><span class="op">)</span> <span class="op">+</span> </span>
 <span>          <span class="fu">geom_point</span><span class="op">(</span><span class="fu">aes</span><span class="op">(</span>shape<span class="op">=</span><span class="va">AgreementMorphology</span><span class="op">)</span><span class="op">)</span> <span class="op">+</span></span>
@@ -1180,7 +1180,7 @@ You can override using the `.groups` argument.</code></pre>
 <span>          <span class="fu">theme_classic</span><span class="op">(</span><span class="op">)</span> <span class="op">+</span></span>
 <span>          <span class="fu">geom_errorbar</span><span class="op">(</span><span class="fu">aes</span><span class="op">(</span>ymin <span class="op">=</span> <span class="va">mean_rt</span><span class="op">-</span><span class="va">se_rt</span>, ymax <span class="op">=</span> <span class="va">mean_rt</span><span class="op">+</span><span class="va">se_rt</span><span class="op">)</span> , width<span class="op">=</span> <span class="fl">0.2</span>,color <span class="op">=</span> <span class="st">'grey'</span><span class="op">)</span></span>
 <span></span>
-<span><span class="va">p</span></span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<span><span class="va">p</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output-display">
 <div>
 <figure class="figure"><p><img src="assignment2_key_files/figure-html/unnamed-chunk-35-1.png" class="img-fluid figure-img" width="672"></p>
@@ -1244,13 +1244,14 @@ You can override using the `.groups` argument.</code></pre>
       e.clearSelection();
     }
     const getTextToCopy = function(trigger) {
-        const codeEl = trigger.previousElementSibling.cloneNode(true);
-        for (const childEl of codeEl.children) {
-          if (isCodeAnnotation(childEl)) {
-            childEl.remove();
-          }
+      const outerScaffold = trigger.parentElement.cloneNode(true);
+      const codeEl = outerScaffold.querySelector('code');
+      for (const childEl of codeEl.children) {
+        if (isCodeAnnotation(childEl)) {
+          childEl.remove();
         }
-        return codeEl.innerText;
+      }
+      return codeEl.innerText;
     }
     const clipboard = new window.ClipboardJS('.code-copy-button:not([data-in-quarto-modal])', {
       text: getTextToCopy
