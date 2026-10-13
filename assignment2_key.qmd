@@ -1,5 +1,5 @@
 ---
-date: 10/10/2025
+date: 13/10/2026
 ---
 
 # Assignment #2 Data Exploration with R - Answer Key {.unnumbered}
@@ -46,45 +46,45 @@ A few of you got an error when trying to open the file, saying that the file was
 
 After this step you have a dataframe in the environment, with the following variables
 
--   **EXPT** - Specifies the type of data of the item collected, it contains three different values:
+- **EXPT** - Specifies the type of data of the item collected, it contains three different values:
 
-    -   practice: items presented at the beginning of the experiment to practice the method
-    -   filler: items included in the experiment to ‘disguise’ the real measured target sentences.
-    -   basquenpi: target items corresponding to the experimental manipulation.
+  - practice: items presented at the beginning of the experiment to practice the method
+  - filler: items included in the experiment to ‘disguise’ the real measured target sentences.
+  - basquenpi: target items corresponding to the experimental manipulation.
 
--   **Item** – Factor identifying the sentence used (coded as a number from 1 to 72).
+- **Item** – Factor identifying the sentence used (coded as a number from 1 to 72).
 
--   **Subject** – Factor identifying the participant on the experiment (coded as a number from 1 to 32)
+- **Subject** – Factor identifying the participant on the experiment (coded as a number from 1 to 32)
 
--   **EmbeddedSubject** – Factor/predictor indicating the nature of the embedded subject with the following levels:
+- **EmbeddedSubject** – Factor/predictor indicating the nature of the embedded subject with the following levels:
 
-    -   \[Empty\] – for practice and filler items
-    -   NP – for target sentences with a Noun Phrase as subject
-    -   NPI – for target sentences with a Negative Polarity Item as subject
+  - \[Empty\] – for practice and filler items
+  - NP – for target sentences with a Noun Phrase as subject
+  - NPI – for target sentences with a Negative Polarity Item as subject
 
--   **AgreementMorphology** – Factor/predictor indicating the nature of agreement with the following levels:
+- **AgreementMorphology** – Factor/predictor indicating the nature of agreement with the following levels:
 
-    -   \[Empty\] – for practice and filler items
-    -   Declarative – for target sentences that contained a complementizer with declarative morphology
-    -   Partitive – for target sentences that contained a complementizer with partitive morphology
+  - \[Empty\] – for practice and filler items
+  - Declarative – for target sentences that contained a complementizer with declarative morphology
+  - Partitive – for target sentences that contained a complementizer with partitive morphology
 
--   **SequenceBin** – the position of the item in the sequence seen by the subject.
+- **SequenceBin** – the position of the item in the sequence seen by the subject.
 
--   **WordNumber** – the word number in the sentence (starting with 1)
+- **WordNumber** – the word number in the sentence (starting with 1)
 
--   **Word** – Actual word presented
+- **Word** – Actual word presented
 
--   **RegionNumber** – Region number for the analysis of the reading time
+- **RegionNumber** – Region number for the analysis of the reading time
 
--   **RWRT** – RaW (recorded) Reading Time of the word
+- **RWRT** – RaW (recorded) Reading Time of the word
 
--   **RWZS** – Z-Score of the raw reading time
+- **RWZS** – Z-Score of the raw reading time
 
--   **RSRT** – Calculated Residual Reading Time
+- **RSRT** – Calculated Residual Reading Time
 
--   **RSZS** – Z-Score of the residual reading time
+- **RSZS** – Z-Score of the residual reading time
 
--   **QPCT** – Correctness of the comprehension response (100 – correct; 0 – incorrect)
+- **QPCT** – Correctness of the comprehension response (100 – correct; 0 – incorrect)
 
 ------------------------------------------------------------------------
 
@@ -114,22 +114,22 @@ basquenpi_data %>% ggplot(aes(x = RWRT)) + geom_histogram()
 
 What can we observe in this distribution?
 
--   It is a disribution skewed to the right with a lower limit of 0 -\> Since RWRT measures the Raw Reading Time, the minimum reading time is zero, obviously, as it can not contain negatives values.
+- It is a disribution skewed to the right with a lower limit of 0 -\> Since RWRT measures the Raw Reading Time, the minimum reading time is zero, obviously, as it can not contain negatives values.
 
--   The graph extends above 10000. Although not visible, that implies that there are
+- The graph extends above 10000. Although not visible, that implies that there are
 
--   Most values seem to be between 0 and 2000: the default plot created by `geom.histogram()` uses 30 subdivisions or *bins*. To have a more fine grouping, we can indicate the number of bins used with the argument `bins`
+- Most values seem to be between 0 and 2000: the default plot created by `geom.histogram()` uses 30 subdivisions or *bins*. To have a more fine grouping, we can indicate the number of bins used with the argument `bins`
 
-    ```{r}
-    #| warning: false
-    basquenpi_data %>% ggplot(aes(x = RWRT)) + geom_histogram(bins = 60)
-    ```
+  ```{r}
+  #| warning: false
+  basquenpi_data %>% ggplot(aes(x = RWRT)) + geom_histogram(bins = 60)
+  ```
 
 <!-- -->
 
--   Now it can be clearly seen that the bigger proportion of reading times is between 500 and 1000 ms.
+- Now it can be clearly seen that the bigger proportion of reading times is between 500 and 1000 ms.
 
--   The distribution is very right skewed because there are probably a few measurements with very long reading time (e.g. possibly a participant loosing attention and not pressing a key).
+- The distribution is very right skewed because there are probably a few measurements with very long reading time (e.g. possibly a participant loosing attention and not pressing a key).
 
 We can check the histogram only for values of the RWRT less than a certain limit.
 
@@ -140,7 +140,7 @@ We will normally perform a filtering of outliers based on the knowledge of our e
 basquenpi_data %>% filter(RWRT<3000) %>% ggplot(aes(x = RWRT)) + geom_histogram(bins = 60)
 ```
 
--   Now we can see that the distribution is more symmetric, after removing outlayer points with RWRT \> 3000. If we want to see how many trials we have removed with the filtering, we can calculate the percentage of trial removed
+- Now we can see that the distribution is more symmetric, after removing outlayer points with RWRT \> 3000. If we want to see how many trials we have removed with the filtering, we can calculate the percentage of trial removed
 
 $Percentage\,removed\,trials = \dfrac{n_{total}-n_{filtered}}{n_{total}}*100$.
 
@@ -174,15 +174,15 @@ basquenpi_data %>% ggplot(aes(x = RSRT)) + geom_histogram(bins = 60)
 
 Provide your observations on the distribution:
 
--   The distribution is roughly centered around 0, and it is more symmetric than the RWRT.
+- The distribution is roughly centered around 0, and it is more symmetric than the RWRT.
 
--   Let's plot the distribution of RSRT filtering the data as above based on the **RWRT** (RWRT\<3000).
+- Let's plot the distribution of RSRT filtering the data as above based on the **RWRT** (RWRT\<3000).
 
-    ```{r}
-    basquenpi_data %>% filter(RWRT<3000) %>% ggplot(aes(x = RSRT)) + geom_histogram(bins = 60)
-    ```
+  ```{r}
+  basquenpi_data %>% filter(RWRT<3000) %>% ggplot(aes(x = RSRT)) + geom_histogram(bins = 60)
+  ```
 
--   ,We can see that the distribution is centered around 0 and still skewed to the right.
+- ,We can see that the distribution is centered around 0 and still skewed to the right.
 
 ### 2.3 Calculate Skewness and kurtosis for both RWRT and RSRT
 
@@ -197,7 +197,7 @@ skewness(basquenpi_data$RWRT)
 
 What does the output value indicate?
 
--   A positive skewness value means that the distribution is right skewed. This is quite clear looking at the histogram above.
+- A positive skewness value means that the distribution is right skewed. This is quite clear looking at the histogram above.
 
 Calculate Kurtosis for `RWRT`
 
@@ -208,7 +208,7 @@ kurtosis(basquenpi_data$RWRT)
 
 What does the output value indicate?
 
--   A positive kurtosis indicates a distribution more *peaked* than a normal distribution with the same mean and standard deviation.
+- A positive kurtosis indicates a distribution more *peaked* than a normal distribution with the same mean and standard deviation.
 
 Below we calculate the same values for the `RSRT`
 
@@ -217,7 +217,7 @@ skewness(basquenpi_data$RSRT)
 kurtosis(basquenpi_data$RSRT)
 ```
 
--   As can be seen the `RSRT` is even more skewed and with higher kurtosis (more 'pointy') than the `RWRT` distribution.
+- As can be seen the `RSRT` is even more skewed and with higher kurtosis (more 'pointy') than the `RWRT` distribution.
 
 Finally let's look at the values on the dataset for values of RT \< 3000 ms
 
@@ -265,9 +265,9 @@ basquenpi_data %>% filter(RegionNumber==5) %>% group_by(EmbeddedSubject,Agreemen
 
 Calculate and create a table with the five-point summary (i.e., min, max, median, 1st quartile(Q1) and 3rd quartile(Q3)) for the [**Residual Reading Time (RSRT)**]{.underline} for the following subset of data:
 
--   EmbeddedSubject = NP
--   AgreementMorphology = Partitive
--   Region Number = 5
+- EmbeddedSubject = NP
+- AgreementMorphology = Partitive
+- Region Number = 5
 
 We can use the `summary()` function to calculate the 5-point summary.
 
@@ -294,8 +294,8 @@ basquenpi_data %>% filter(RegionNumber == 5) %>%
 
 What can you observe in the plot?:
 
--   There is a clear outlier in the *NPI-Declarative* condition.
--   The *NP-Partitive* condition seems to have more dispersion that the other ones.
+- There is a clear outlier in the *NPI-Declarative* condition.
+- The *NP-Partitive* condition seems to have more dispersion that the other ones.
 
 If we plot again the same filtering the data to keep only the points with `RWRT < 2500` :
 
@@ -306,9 +306,9 @@ basquenpi_data %>% filter( (RegionNumber == 5) & (RWRT < 2500) ) %>%
 
 What differences do you observe with the previous plot?
 
--   Now it is clearer to appretiate what is the difference between the different conditions.
+- Now it is clearer to appretiate what is the difference between the different conditions.
 
--   This plot allows a clear comparison between the different levels of `AgreementMorphology`, but what is we wanted to compare NPI vs NP within each level of `AgreementMorphology`*?* We can exchange the variables between `x` and the `fill` arguments.
+- This plot allows a clear comparison between the different levels of `AgreementMorphology`, but what is we wanted to compare NPI vs NP within each level of `AgreementMorphology`*?* We can exchange the variables between `x` and the `fill` arguments.
 
 ```{r}
 basquenpi_data %>% filter( (RegionNumber == 5) & (RWRT < 2500) ) %>% 
@@ -333,8 +333,8 @@ basquenpi_data %>% filter( (RegionNumber == 5) & (RWRT < 2500) ) %>%
 
 #### 2.6.4. Comment on the differences between the RWRT and RSRT plot.
 
--   In the RWRT plots it can be seen that NPI conditions hae lower dispersion than NP conditions (boxes are smaller)
--   the RSRT is centered around 0 ms, as expected, however there are still a very significant number of outliers, with residuals over 1000 ms. This requires assessment during data analysis. We will look at this in future assignments.
+- In the RWRT plots it can be seen that NPI conditions hae lower dispersion than NP conditions (boxes are smaller)
+- the RSRT is centered around 0 ms, as expected, however there are still a very significant number of outliers, with residuals over 1000 ms. This requires assessment during data analysis. We will look at this in future assignments.
 
 ### 2.7 Normality checks
 
