@@ -663,6 +663,61 @@
     ]
   },
   {
+    "objectID": "assignment3_key.html",
+    "href": "assignment3_key.html",
+    "title": "Assignment #3 Linear fitting with R - Answer Key",
+    "section": "",
+    "text": "Task #1: Load required libraries\nFor this assignment we use tidyverse\n#load libraries\nlibrary(tidyverse)",
+    "crumbs": [
+      "Workgroup 3: Simple Linear Regression with R",
+      "Assignment #3 Linear fitting with R - Answer Key"
+    ]
+  },
+  {
+    "objectID": "assignment3_key.html#task-2-open-dataset",
+    "href": "assignment3_key.html#task-2-open-dataset",
+    "title": "Assignment #3 Linear fitting with R - Answer Key",
+    "section": "Task #2: Open dataset",
+    "text": "Task #2: Open dataset\nFor this exercise we used a simulated dataset from a hypothetical experiment measuring the duration of vowels during production, generated following an example from Winter (2019).\nThe dataset is in the file ./data/extended_vowel_duration.csv and contains data from 30 participants, each recorded pronouncing 20 different words.\n\n#Open file\ndfVowel&lt;-read.csv('./data/extended_vowel_duration.csv')\n\nThe data contains the following columns:\n\nSubjectID: ID of the participant from 1 to 30\nWord: ID of the word from 1 to 20\nlogFreqs: logarithmic word frequency\nDuration: vowel utterance duration measurement in milliseconds.\n\nThe SubjectID and Word columns are numerical, but should be treated as factors. It would not affect this exercise, but it is good practice to define categorical factors when reading the data to avoid changing them inadvertently.\nConvert SubjectID and Word to factors\n\ndfVowel$SubjectID &lt;- as.factor(dfVowel$SubjectID)\ndfVowel$Word &lt;- as.factor(dfVowel$Word)",
+    "crumbs": [
+      "Workgroup 3: Simple Linear Regression with R",
+      "Assignment #3 Linear fitting with R - Answer Key"
+    ]
+  },
+  {
+    "objectID": "assignment3_key.html#task-3-plot-dataset",
+    "href": "assignment3_key.html#task-3-plot-dataset",
+    "title": "Assignment #3 Linear fitting with R - Answer Key",
+    "section": "Task #3: Plot dataset",
+    "text": "Task #3: Plot dataset\nYou were asked to create a scatter plot of the measured vowel duration as a function of word frequency, including a linear fit. As per the example in the workgroup, we use ggplot\n\ndfVowel %&gt;% ggplot(aes(x=logFreqs, y=Duration)) + \n       geom_point(alpha = 1/4) +\n       geom_smooth(method = \"lm\")\n\n`geom_smooth()` using formula = 'y ~ x'\n\n\n\n\n\n\n\n\nObservations on the plot:\n\nThere is an apparent linear relationship between the duration of vowels in produced words and the frequency of the word, expressed in logarithmic scale.\nMore frequent words, have a shorter duration, so we would expect a negative Pearson’s correlation coefficient value.",
+    "crumbs": [
+      "Workgroup 3: Simple Linear Regression with R",
+      "Assignment #3 Linear fitting with R - Answer Key"
+    ]
+  },
+  {
+    "objectID": "assignment3_key.html#task-4-calculate-correlation-coefficient",
+    "href": "assignment3_key.html#task-4-calculate-correlation-coefficient",
+    "title": "Assignment #3 Linear fitting with R - Answer Key",
+    "section": "Task #4: Calculate correlation coefficient",
+    "text": "Task #4: Calculate correlation coefficient\nCalculate Pearson’s correlation coefficient between logFreqs and Duration\n\nr = cor(dfVowel$logFreqs, dfVowel$Duration)\nprint(r)\n\n[1] -0.6745614\n\n\n\nAs expected the negative Pearson’s coefficent value \\(r = -0.67\\) indicates a relatively high inverse correlation between the word frequency and the produced vowel duration.\n\nTask #4.1 (EXTRA CREDIT): Assess significance of the Correlation Coefficient\nTo confirm the significance of the calculated correlation coefficient \\(r\\), we use the NHST methodology following the procedure practiced in Workgroup 3 and recalled here:\n\nManual calculation\n\n\nStep 1: Define statistical hypotheses\nOur null hypothesis is that the two variables are uncorrelated, so \\(r=0\\)\n\\[\nH_0: r=0 \\\\\nH_a: r\\neq 0\n\\]\n\n\nStep 2: Define sampling distribution\nFor the Pearson coefficient, \\(r\\), the sampling distribution is normal with a mean \\(\\mu_{r}=0\\) if \\(H_0\\) is true\n\n\nStep 3: Identify the test statistic\nThe test statistic is following a t-distribution with \\(df = n-2\\) and value\n\\[\nt=\\frac{r\\times\\sqrt{n-2}}{\\sqrt{1-r^2}}\n\\]\n\n\nIn the exercise, the number of data points, n, is \\(n=600\\)\n\nn = nrow(dfVowel)\n\nThe t-statistics will be :\n\n t_stat = (r * sqrt(n-2)) / sqrt(1-r^2)\n t_stat\n\n[1] -22.34534\n\n\n\\[ t= \\frac{r\\times \\sqrt{n-2}}{\\sqrt{1-r^2}}=\\frac{-0.67 \\times \\sqrt{600-2}}{\\sqrt{1-(-0.67)^2}} = -22.35\n\\]\n\n\nStep 4: Determine critical value\n\nIf we select a confidence level of 5%, \\(\\alpha = 0.05\\), we can extract the value of \\(t_{critical}\\) considering the \\(df = 600-2=598\\). This can be calculated in R using the function qt() that returns a value of the Student t distribution.\n\n\n\n\n\n\nImportant\n\n\n\nNote that we use a two-tailed test, so for a confidence level \\(\\alpha = 0.05\\) we use 0.025 for p (half of 0.05). The reason to use a two-tailed test is that our hypothesis is that \\(r \\ne 0\\), not whether it is larger or smaller than a certain value.\n\n\n\nqt(p = 0.025, df = 598)\n\n[1] -1.963939\n\n\n\n\nStep 5: reach statistical conclusion:\n\\[\nt_{value} = -22.35 \\lt t_{critical} = -1.96\n\\]\n\n\n\n\n\n\nNote\n\n\n\nPlease note how the \\(t_{critical}\\) value is virtually the same as for a normal distribution for an \\(\\alpha\\) level of 0.05, since the number of samples is high (&gt;&gt; 50).\n\n\n\n\nWe can conclude that the correlation coefficient is significantly different from 0. In other words, there is a statistically significant relationship between the variables.\nUsing cor.test()\n\nThe same test of significance can be done using the function available in R:\n\ncor.test(dfVowel$logFreqs,dfVowel$Duration)\n\n\n    Pearson's product-moment correlation\n\ndata:  dfVowel$logFreqs and dfVowel$Duration\nt = -22.345, df = 598, p-value &lt; 2.2e-16\nalternative hypothesis: true correlation is not equal to 0\n95 percent confidence interval:\n -0.7159482 -0.6284500\nsample estimates:\n       cor \n-0.6745614 \n\n\nThe function provides the same results as in the manual calculation, with the addition of providing a 95% Confidence Interval for the coefficient.\n\n\n\n\n\n\nNoteReporting correlation\n\n\n\nThe results could be reported following APA style as:\nThe produced vowel duration showed a negative relationship with the log transformed word frequency (\\(r(598) = -.67, p&lt;.01\\))",
+    "crumbs": [
+      "Workgroup 3: Simple Linear Regression with R",
+      "Assignment #3 Linear fitting with R - Answer Key"
+    ]
+  },
+  {
+    "objectID": "assignment3_key.html#task-5-build-a-linear-model-based-for-vowel-duration",
+    "href": "assignment3_key.html#task-5-build-a-linear-model-based-for-vowel-duration",
+    "title": "Assignment #3 Linear fitting with R - Answer Key",
+    "section": "Task #5: Build a linear model based for vowel duration",
+    "text": "Task #5: Build a linear model based for vowel duration\nTo generate a linear model for the vowel duration as a function of frequency we use the lm() function.\n\nmodel &lt;- lm(Duration~logFreqs, data = dfVowel)\nsummary(model)\n\n\nCall:\nlm(formula = Duration ~ logFreqs, data = dfVowel)\n\nResiduals:\n     Min       1Q   Median       3Q      Max \n-122.464  -27.642    0.916   29.627  127.628 \n\nCoefficients:\n            Estimate Std. Error t value Pr(&gt;|t|)    \n(Intercept) 307.5055     2.2525  136.52   &lt;2e-16 ***\nlogFreqs     -5.6397     0.2524  -22.34   &lt;2e-16 ***\n---\nSignif. codes:  0 '***' 0.001 '**' 0.01 '*' 0.05 '.' 0.1 ' ' 1\n\nResidual standard error: 42.63 on 598 degrees of freedom\nMultiple R-squared:  0.455, Adjusted R-squared:  0.4541 \nF-statistic: 499.3 on 1 and 598 DF,  p-value: &lt; 2.2e-16\n\n\nNote that the above produces the same output as if using the model with an explicit intercept:\n\nmodel &lt;- lm(Duration~ 1 + logFreqs, data = dfVowel)\nsummary(model)\n\n\nCall:\nlm(formula = Duration ~ 1 + logFreqs, data = dfVowel)\n\nResiduals:\n     Min       1Q   Median       3Q      Max \n-122.464  -27.642    0.916   29.627  127.628 \n\nCoefficients:\n            Estimate Std. Error t value Pr(&gt;|t|)    \n(Intercept) 307.5055     2.2525  136.52   &lt;2e-16 ***\nlogFreqs     -5.6397     0.2524  -22.34   &lt;2e-16 ***\n---\nSignif. codes:  0 '***' 0.001 '**' 0.01 '*' 0.05 '.' 0.1 ' ' 1\n\nResidual standard error: 42.63 on 598 degrees of freedom\nMultiple R-squared:  0.455, Adjusted R-squared:  0.4541 \nF-statistic: 499.3 on 1 and 598 DF,  p-value: &lt; 2.2e-16\n\n\nThe fitted model can be expressed as :\n\\[\nDuration_i = 307.51 -5.64 \\times logFreqs_i + \\epsilon_i\n\\]\nwhere the intercept coefficient is \\(b_0 = 307.51\\) and the slope is \\(b_1 = -5.64\\).\nThe output includes the t statistic and p-value of each of the coefficients, that indicate that they are different from 0.\nIn the next assignment we will explore the fit qualify measures and the check of the model validity.\n\nEnd of assignment 3\n\n\n\n\nWinter, Bodo. 2019. Statistics for Linguists: An Introduction Using r. Routledge.",
+    "crumbs": [
+      "Workgroup 3: Simple Linear Regression with R",
+      "Assignment #3 Linear fitting with R - Answer Key"
+    ]
+  },
+  {
     "objectID": "Workgroup4.html",
     "href": "Workgroup4.html",
     "title": "Workgroup 4: Simple Linear Regression II",
