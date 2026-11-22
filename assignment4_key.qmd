@@ -1,5 +1,5 @@
 ---
-date: 18/11/2025
+date: 18/11/2026
 editor: visual
 ---
 
@@ -33,32 +33,32 @@ The `basquenpi_Ex5` data frame contains only the data from Region Number 8 (comp
 
 The dataframe includes the following variables:
 
--   **Item** – Factor identifying the sentence used (coded as a number from 1 to 72).
--   **Subject** – Factor identifying the participant on the experiment (coded as a number from 1 to 32)
--   **EmbeddedSubject** – Factor/predictor indicating the nature of the embedded subject with the following levels:
-    -   NP – for target sentences with a Noun Phrase as subject
-    -   NPI – for target sentences with a Negative Polarity Item as subject
--   **Agreement Morphology** – Factor/predictor indicating the nature of agreement with the following levels:
-    -   Declarative – for target sentences that contained a complementizer with declarative morphology
-    -   Partitive – for target sentences that contained a complementizer with partitive morphology
--   **Condition**: Factor/predictor indicating the condition of the experiment with four levels (“A”,”B”,”C”,”D”). This factor was introduced for the exercises in this assignment. The conditions correspond to combinations of the two factors before:</span>
-    -   A: NPI – Partitive
-    -   B: NPI – Declarative
-    -   C: NP – Partitive
-    -   D: NP-Declarative
--   **Word** – Actual word presented
--   **RegionNumber** – Region number for the analysis of the reading time ( = 8 in this experiment)
--   **RWRT** – Raw (recorded) Reading Time of the word
--   **RWZS** – Z-Score of the raw reading time
--   **RSRT** – Calculated Residual Reading Time
--   **RSZS** – Z-Score of the residual reading time
--   **QPCT** – Measured response accuracy for each item with two possible values (100 or 0)
+- **Item** – Factor identifying the sentence used (coded as a number from 1 to 72).
+- **Subject** – Factor identifying the participant on the experiment (coded as a number from 1 to 32)
+- **EmbeddedSubject** – Factor/predictor indicating the nature of the embedded subject with the following levels:
+  - NP – for target sentences with a Noun Phrase as subject
+  - NPI – for target sentences with a Negative Polarity Item as subject
+- **Agreement Morphology** – Factor/predictor indicating the nature of agreement with the following levels:
+  - Declarative – for target sentences that contained a complementizer with declarative morphology
+  - Partitive – for target sentences that contained a complementizer with partitive morphology
+- **Condition**: Factor/predictor indicating the condition of the experiment with four levels (“A”,”B”,”C”,”D”). This factor was introduced for the exercises in this assignment. The conditions correspond to combinations of the two factors before:</span>
+  - A: NPI – Partitive
+  - B: NPI – Declarative
+  - C: NP – Partitive
+  - D: NP-Declarative
+- **Word** – Actual word presented
+- **RegionNumber** – Region number for the analysis of the reading time ( = 8 in this experiment)
+- **RWRT** – Raw (recorded) Reading Time of the word
+- **RWZS** – Z-Score of the raw reading time
+- **RSRT** – Calculated Residual Reading Time
+- **RSZS** – Z-Score of the residual reading time
+- **QPCT** – Measured response accuracy for each item with two possible values (100 or 0)
 
 ## Task#2 - Linear Model RWRT
 
 ------------------------------------------------------------------------
 
--   **Tasks# 2.1** Plot the relationship between the Raw Reading Time `RWRT` and the `EmbeddedSubject` predictor.
+- **Tasks# 2.1** Plot the relationship between the Raw Reading Time `RWRT` and the `EmbeddedSubject` predictor.
 
 This can be done with `ggplot()` as described in the workgroup.
 
@@ -67,7 +67,7 @@ basquenpi_Ex5 %>% ggplot(aes(x=EmbeddedSubject, y = RWRT)) +
   geom_point() + geom_smooth(aes(group=1),method="lm")
 ```
 
--   **Task# 2.2** Create a linear model of `RWRT` with `EmbeddedSubject` as predictor
+- **Task# 2.2** Create a linear model of `RWRT` with `EmbeddedSubject` as predictor
 
 ```{r}
 
@@ -84,11 +84,11 @@ $$
 RWRT_i = 564.28+68.38\times EmbeddedSubject +\epsilon_i
 $$
 
--   The coefficient for `EmbeddedSubject` is significant, meaning that it is different from 0 ($b=68.38,95\%CI[23.15,113.60], t(2.968), p=0.003$) and contributes to the model explanatory power.
+- The coefficient for `EmbeddedSubject` is significant, meaning that it is different from 0 ($b=68.38,95\%CI[23.15,113.60], t(2.968), p=0.003$) and contributes to the model explanatory power.
 
--   Also the F-statistics shows that the model is significantly better than a model where the slop coefficient is zero ( $F(766,1)=8.81,p=0.03$ ).
+- Also the F-statistics shows that the model is significantly better than a model where the slop coefficient is zero ( $F(766,1)=8.81,p=0.03$ ).
 
--   Nevertheless the quality of the fit shows that only \~1% of the residuals variance is explained by the model ( $R^2=0.011$ ). This indicates that the current model does not have a high explanatory power.
+- Nevertheless the quality of the fit shows that only \~1% of the residuals variance is explained by the model ( $R^2=0.011$ ). This indicates that the current model does not have a high explanatory power.
 
 \- Provide the predicted values from the model for the two levels of the `EmbeddedSubject` factor.
 
@@ -115,9 +115,9 @@ AIC(m0,m1)
 
 \- Describe your observations.
 
--   Looking at the results of `anova(m0,m1)` : The result shows that there is a significance difference between the two models ( $F(766,1)=8.81,p=0.03$ ). Note that this is the same result produced by `summary(m1)`, which produces a test against the null models. we will see that the use of `anova()` is more relevant when comparing models with different predictors between them for model selection.
+- Looking at the results of `anova(m0,m1)` : The result shows that there is a significance difference between the two models ( $F(766,1)=8.81,p=0.03$ ). Note that this is the same result produced by `summary(m1)`, which produces a test against the null models. we will see that the use of `anova()` is more relevant when comparing models with different predictors between them for model selection.
 
--   Using the AIC and BIC factors, we see that in both cases the values are lower for the m1 model, confirming that part of the residual variance can be explained by the `EmbeddedSubject` factor, although the difference is not too significant, particularly in BIC.
+- Using the AIC and BIC factors, we see that in both cases the values are lower for the m1 model, confirming that part of the residual variance can be explained by the `EmbeddedSubject` factor, although the difference is not too significant, particularly in BIC.
 
 $$
 AIC_{m_0}=11046.65> AIC_{m_1}=11039.87$$
@@ -131,13 +131,13 @@ $$
 
 There is not a universal criteria on how to select models based on BIC in terms of how big a difference between values matter. A commonly use criteria is the one proposed and justified in @raftery1995bayesian providing the strength of the evidence to select a model:
 
--   BIC difference 0-2 : Weak evidence
+- BIC difference 0-2 : Weak evidence
 
--   BIC difference 2-6: Positive evidence
+- BIC difference 2-6: Positive evidence
 
--   BIC difference 6-10: Strong evidence
+- BIC difference 6-10: Strong evidence
 
--   BIC difference \>10: Very strong evidence
+- BIC difference \>10: Very strong evidence
 :::
 
 **Task# 2.4** Check the linear model assumptions
@@ -151,19 +151,19 @@ ncvTest(m1)
 
 As can be seen from the assumptions checking, there is a significant deviation from the assumptions both of normality and uniformity in the variance of residuals. These strongly suggest that the model can not explain the data adequately and that there is a a likely need for data transformation, since the relationship is not linear with the predictor.
 
--   **Task# 2.5** Write a paragraph report of the analysis as per the guidelines and example and Workgroup 4
+- **Task# 2.5** Write a paragraph report of the analysis as per the guidelines and example and Workgroup 4
 
-    > *Report*:
-    >
-    > Simple linear regression was performed to assess the relationship between the *Reading Time* measured in milliseconds and the nature of the *Embedded Subject* (NPI or NP).
-    >
-    > The fitted regression model was:
-    >
-    > $$
-    > RWRT_i = 564.28+68.38\times EmbeddedSubject +\epsilon_i
-    > $$
-    >
-    > It was found that the nature of the Embedded Subject significantly affected the reading time ($\beta = 68.38$, $95\%CI[23.15,113.60]$, $t=2.97, p=0.003$). Nevertheless, the model explained only $1\%$ of the variance in the reading time ( $F(766,1)=8.81,p=0.03,R^2=0.011$) and the model assumption checking revealed significant deviations from both the residual normality and heteroscedasticity, so the analysis should be revised.
+  > *Report*:
+  >
+  > Simple linear regression was performed to assess the relationship between the *Reading Time* measured in milliseconds and the nature of the *Embedded Subject* (NPI or NP).
+  >
+  > The fitted regression model was:
+  >
+  > $$
+  > RWRT_i = 564.28+68.38\times EmbeddedSubject +\epsilon_i
+  > $$
+  >
+  > It was found that the nature of the Embedded Subject significantly affected the reading time ($\beta = 68.38$, $95\%CI[23.15,113.60]$, $t=2.97, p=0.003$). Nevertheless, the model explained only $1\%$ of the variance in the reading time ( $F(766,1)=8.81,p=0.03,R^2=0.011$) and the model assumption checking revealed significant deviations from both the residual normality and heteroscedasticity, so the analysis should be revised.
 
 ## Task#3 (Extra credit): Linear model for RSRT
 
@@ -209,11 +209,11 @@ ncvTest(mRS1)
 
 **Task#3.2** Describe your observations on the main differences in the results of the analysis between Tasks 2 and 3.
 
--   The results are similar in both fits.
+- The results are similar in both fits.
 
--   In particular the slope coefficient (effect of predictor `RSRT` ) is the same as in the case of the `RWRT`.
+- In particular the slope coefficient (effect of predictor `RSRT` ) is the same as in the case of the `RWRT`.
 
--   Considering that `RSRT` represents the corrected reading times accounting for the word duration, that correction did not improve the model fit neither improved the model validity as seen in the model assumptions checking.
+- Considering that `RSRT` represents the corrected reading times accounting for the word duration, that correction did not improve the model fit neither improved the model validity as seen in the model assumptions checking.
 
 ## Data filtering and transformation
 
