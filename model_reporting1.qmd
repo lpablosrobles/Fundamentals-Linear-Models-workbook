@@ -6,19 +6,19 @@ editor: visual
 
 A report of the results of linear models should include the following elements:
 
--   **Model description**
+- **Model description**
 
-    -   Descriptive sentence on the modeled data and predictor: *A* *simple linear regression analysis was used to test if \[Outcome Variable\] significantly predicted \[Predictor Variable\]*
+  - Descriptive sentence on the modeled data and predictor: *A* *simple linear regression analysis was used to test if \[Predictor Variable\] significantly predicted \[Outcome Variable\]*
 
-    -   Model summary overall fit including *R2* and *F-test* results. *The model explained ...% of the variance in \[Outcome variable\], F(df1, df2)=..., p\<..., R2 =..."*
+  - Model summary overall fit including *R2* and *F-test* results. *The model explained ...% of the variance in \[Outcome variable\], F(df1, df2)=..., p\<..., R2 =..."*
 
--   **Individual predictors:**
+- **Individual predictors:**
 
-    -   For each predictor report: coefficient value (also called *unstandardized beta*[^model_reporting1-1]), the Confidence Interval, t-statistic and p-value.
+  - For each predictor report: coefficient value (also called *unstandardized beta*[^model_reporting1-1]), the Confidence Interval, t-statistic and p-value.
 
-        e.g.: "*It was found that* *\[Predictor variable\] significantly predicted \[response variable\] (*$\beta=..., CI=[..,..],t=...,p=...)$.
+    e.g.: "*It was found that* *\[Predictor variable\] significantly predicted \[response variable\] (*$\beta=..., CI=[..,..],t=...,p=...)$.
 
--   **Assumptions check:** explain how you checked assumptions, including if any data transformation was required, etc.
+- **Assumptions check:** explain how you checked assumptions, including if any data transformation was required, etc.
 
 [^model_reporting1-1]: We will discussed standardized coefficient values in the next workgroups on multiple regression.
 
@@ -54,5 +54,5 @@ $$
 Duration = b_0+b_1 \times Frequency
 $$
 
-The model explained $55\%$ of the variance in vowel duration ( $F(1,598)=449.30$ $,p<.001,R^2=0.45$). It was found that the logarithmic transformed word Frequency significantly predicted the vowel duration ($\beta = -5.64$, $95\%CI[-6.13,-5.14]$, $t=136.52, p<.001$).
+The model explained $45\%$ of the variance in vowel duration ( $F(1,598)=449.30$ $,p<.001,R^2=0.45$). It was found that the logarithmic transformed word Frequency significantly predicted the vowel duration ($\beta = -5.64$, $95\%CI[-6.13,-5.14]$, $t=-22.34, p<.001$).
 :::
