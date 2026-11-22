@@ -1,5 +1,5 @@
 ---
-date: 02/11/2025
+date: 08/11/2026
 editor: visual
 ---
 
@@ -33,13 +33,13 @@ dfVowel<-read.csv('./data/extended_vowel_duration.csv')
 
 The data contains the following columns:
 
--   **SubjectID:** ID of the participant from 1 to 30
+- **SubjectID:** ID of the participant from 1 to 30
 
--   **Word**: ID of the word from 1 to 20
+- **Word**: ID of the word from 1 to 20
 
--   **logFreqs**: logarithmic word frequency
+- **logFreqs**: logarithmic word frequency
 
--   **Duration:** vowel utterance duration measurement in milliseconds.
+- **Duration:** vowel utterance duration measurement in milliseconds.
 
 The `SubjectID` and `Word` columns are numerical, but should be treated as factors. It would not affect this exercise, but it is good practice to define categorical factors when reading the data to avoid changing them inadvertently.
 
@@ -66,9 +66,9 @@ dfVowel %>% ggplot(aes(x=logFreqs, y=Duration)) +
 
 Observations on the plot:
 
--   There is an apparent linear relationship between the duration of vowels in produced words and the frequency of the word, expressed in logarithmic scale.
+- There is an apparent linear relationship between the duration of vowels in produced words and the frequency of the word, expressed in logarithmic scale.
 
--   More frequent words, have a shorter duration, so we would expect a negative Pearson's correlation coefficient value.
+- More frequent words, have a shorter duration, so we would expect a negative Pearson's correlation coefficient value.
 
 ## Task #4: Calculate correlation coefficient
 
@@ -80,7 +80,7 @@ print(r)
 
 ```
 
--   As expected the negative Pearson's coefficent value $r = -0.67$ indicates a relatively high inverse correlation between the word frequency and the produced vowel duration.
+- As expected the negative Pearson's coefficent value $r = -0.67$ indicates a relatively high inverse correlation between the word frequency and the produced vowel duration.
 
 ### Task #4.1 (EXTRA CREDIT): Assess significance of the Correlation Coefficient
 
@@ -90,26 +90,26 @@ To confirm the significance of the calculated correlation coefficient $r$, we us
 
 #### Manual calculation
 
--   **Step 1**: Define statistical hypotheses
+- **Step 1**: Define statistical hypotheses
 
-    Our null hypothesis is that the two variables are uncorrelated, so $r=0$
+  Our null hypothesis is that the two variables are uncorrelated, so $r=0$
 
-    $$
-    H_0: r=0 \\
-    H_a: r\neq 0
-    $$
+  $$
+  H_0: r=0 \\
+  H_a: r\neq 0
+  $$
 
--   **Step 2:** Define sampling distribution
+- **Step 2:** Define sampling distribution
 
-    For the Pearson coefficient, $r$, the sampling distribution is normal with a mean $\mu_{r}=0$ if $H_0$ is true
+  For the Pearson coefficient, $r$, the sampling distribution is normal with a mean $\mu_{r}=0$ if $H_0$ is true
 
--   **Step 3**: Identify the test statistic
+- **Step 3**: Identify the test statistic
 
-    The test statistic is following a t-distribution with $df = n-2$ and value
+  The test statistic is following a t-distribution with $df = n-2$ and value
 
-    $$
-    t=\frac{r\times\sqrt{n-2}}{\sqrt{1-r^2}}
-    $$
+  $$
+  t=\frac{r\times\sqrt{n-2}}{\sqrt{1-r^2}}
+  $$
 
 In the exercise, the number of data points, n, is $n=600$
 
@@ -127,7 +127,7 @@ The t-statistics will be :
 $$ t= \frac{r\times \sqrt{n-2}}{\sqrt{1-r^2}}=\frac{-0.67 \times \sqrt{600-2}}{\sqrt{1-(-0.67)^2}} = -22.35 
 $$
 
--   **Step 4:** Determine critical value
+- **Step 4:** Determine critical value
 
 If we select a confidence level of 5%, $\alpha = 0.05$, we can extract the value of $t_{critical}$ considering the $df = 600-2=598$. This can be calculated in R using the function `qt()` that returns a value of the Student t distribution.
 
@@ -139,15 +139,15 @@ Note that we use a two-tailed test, so for a confidence level $\alpha = 0.05$ we
 qt(p = 0.025, df = 598)
 ```
 
--   **Step 5:** reach statistical conclusion:
+- **Step 5:** reach statistical conclusion:
 
-    $$
-    t_{value} = -22.35 \lt t_{critical} = -1.96
-    $$
+  $$
+  t_{value} = -22.35 \lt t_{critical} = -1.96
+  $$
 
-    ::: callout-note
-    Please note how the $t_{critical}$ value is virtually the same as for a normal distribution for an $\alpha$ level of 0.05, since the number of samples is high (\>\> 50).
-    :::
+  ::: callout-note
+  Please note how the $t_{critical}$ value is virtually the same as for a normal distribution for an $\alpha$ level of 0.05, since the number of samples is high (\>\> 50).
+  :::
 
 We can conclude that the correlation coefficient is significantly different from 0. In other words, there is a statistically significant relationship between the variables.
 
@@ -190,7 +190,7 @@ summary(model)
 The fitted model can be expressed as :
 
 $$
-Duration_i = 307.51 -5.64 \times logFreqs_i
+Duration_i = 307.51 -5.64 \times logFreqs_i + \epsilon_i
 $$
 
 where the intercept coefficient is $b_0 = 307.51$ and the slope is $b_1 = -5.64$.

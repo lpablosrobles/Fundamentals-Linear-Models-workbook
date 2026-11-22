@@ -36,13 +36,13 @@ eegData<-readRDS('./data/eegSampleData.Rda')
 
 The data file contains the following columns:
 
--   **time:** numerical time vector in seconds of the collected data with respect to the visual trigger, ranging from -0.2 (200ms before the trigger) to 0.8 (800 ms after the trigger)
+- **time:** numerical time vector in seconds of the collected data with respect to the visual trigger, ranging from -0.2 (200ms before the trigger) to 0.8 (800 ms after the trigger)
 
--   **Subject**: Factor with 17 levels from "1" to "17" indicating the participant
+- **Subject**: Factor with 17 levels from "1" to "17" indicating the participant
 
--   **Condition:** categorical factor with 4 levels: "CondA", "CondB", "CondC" and "CondD"
+- **Condition:** categorical factor with 4 levels: "CondA", "CondB", "CondC" and "CondD"
 
--   **Fp1 to CB2:** 62 columns with voltage values measured at each electrode on the EEG collection.
+- **Fp1 to CB2:** 62 columns with voltage values measured at each electrode on the EEG collection.
 
 ::: callout-important
 In the dataset uploaded in the Posit Cloud, Condition was coded as "11", "22","23","24" instead of "CondA", "CondB", "CondC", "CondD".
@@ -60,23 +60,23 @@ We want to Evaluate the presence or absence of a N400 Event Related Potential (E
 
 In order to do that we have to perform the following:
 
--   Calculate the average voltage in the time window 250-550ms for all Electrodes.
+- Calculate the average voltage in the time window 250-550ms for all Electrodes.
 
--   Select the relevant Regions of Interest:
+- Select the relevant Regions of Interest:
 
-    -   **Anterior:** electrodes F1, F2, F3, F4, F5, F6, Fz
+  - **Anterior:** electrodes F1, F2, F3, F4, F5, F6, Fz
 
-    -   **Central:** electrodes C1, C2, C3, C4, C5, C6, Cz
+  - **Central:** electrodes C1, C2, C3, C4, C5, C6, Cz
 
--   Compare the average voltage across experimental conditions against the **Control Condition**, which in this case is **Condition D**
+- Compare the average voltage across experimental conditions against the **Control Condition**, which in this case is **Condition D**
 
 ### Task #2.1: Subset data
 
 Select subset of the data for the analysis:
 
--   Time in the range 0.250 to 0.550 s
+- Time in the range 0.250 to 0.550 s
 
--   Electrodes for the Anterior and Central regions defined above.
+- Electrodes for the Anterior and Central regions defined above.
 
 ```{r}
 eegDataFiltered <- eegData %>% 
@@ -117,9 +117,9 @@ head(eegDataAveraged)
 
 ### Task#3.1: Fz Electrode
 
--   Select the data in the **Fz electrode**
+- Select the data in the **Fz electrode**
 
--   Create a model to investigate if the AverageVoltage on the Fz electrode in the N400 window is related to the **Condition** factor.
+- Create a model to investigate if the AverageVoltage on the Fz electrode in the N400 window is related to the **Condition** factor.
 
 ```{r}
 eegData_Fz = eegDataAveraged %>% filter(Electrode=="Fz")
@@ -129,11 +129,11 @@ summary(mFz)
 
 From the results, we can infer that:
 
--   There appears to be a significant difference across conditions on the Average voltage in a window.
+- There appears to be a significant difference across conditions on the Average voltage in a window.
 
--   Condition B and C average voltages differ from the reference Condition A, however Condition D does not.
+- Condition B and C average voltages differ from the reference Condition A, however Condition D does not.
 
--   The model significance indicates that the inclusion of the Condition predictor in the model improved the explanatory power compared with an intercept only (null) model.
+- The model significance indicates that the inclusion of the Condition predictor in the model improved the explanatory power compared with an intercept only (null) model.
 
 The exercise Task 3.3, however, asked to consider **Condition D as a reference condition**, while the model by default provides the results considering Condition A as the reference. To correct this, we relevel the Condition factor:
 
@@ -170,13 +170,13 @@ estimate_contrasts(mFz, contrast="Condition", p_adjust = "tukey", backend="emmea
 
 We see a few interesting things in the output above:
 
--   Only the contrast between condition C and Condition A seems to be significant, when applying the relevant correction for multiple comparisons. As a comparison, look at what would have been the result if the correction was not applied:
+- Only the contrast between condition C and Condition A seems to be significant, when applying the relevant correction for multiple comparisons. As a comparison, look at what would have been the result if the correction was not applied:
 
 ```{r}
 estimate_contrasts(mFz, contrast="Condition", backend="emmeans")
 ```
 
--   In this case also the comparison between Conditions A and B is signficant, but it is likely a Type I error due to the use of multiple comparisons.
+- In this case also the comparison between Conditions A and B is signficant, but it is likely a Type I error due to the use of multiple comparisons.
 
 ::: callout-important
 #### Analysis using `emmeans`
@@ -216,7 +216,7 @@ hist(mFz$residuals, breaks = 25)
 shapiro.test(mFz$residuals)
 ```
 
--   The qqplot and histogram, show that the values are quite normal, however outliers are affecting the results. In the real data set, with additional subjects this will not appear, and the model will show to be valid. For the purpose of this exercise, we will report the observations.
+- The qqplot and histogram, show that the values are quite normal, however outliers are affecting the results. In the real data set, with additional subjects this will not appear, and the model will show to be valid. For the purpose of this exercise, we will report the observations.
 
 For the homogeneity of variance we use the test that confirms the model meets the assumptions
 
@@ -230,9 +230,9 @@ We repeat the above process for the Cz electrode:
 
 #### Model fit
 
--   Select the data in the **Cz electrode**
+- Select the data in the **Cz electrode**
 
--   Create a model to investigate if the AverageVoltage on the Fz electrode in the N400 window is related to the **Condition** factor.
+- Create a model to investigate if the AverageVoltage on the Fz electrode in the N400 window is related to the **Condition** factor.
 
 ```{r}
 eegData_Cz = eegDataAveraged %>% filter(Electrode=="Cz") %>% mutate(Condition=relevel(Condition,"CondD"))
@@ -297,7 +297,7 @@ This can often be the case in linguistics experiments, where the different condi
 > The model did not reveal any significant effect of Condition with respect to the reference Condition D.
 >
 > | Coefficient | beta | Confidence Interval | t | p |
-> |---------------|----------|---------------|---------------|---------------|
+> |----|----|----|----|----|
 > | Intercept (corresponding to Condition D) | -1.36 | \[-2.45, -0.28\] | t(64) = -2.51 | p = 0.014 |
 > | Condition A | -0.80 | \[-2.34, 0.73\] | t(64) = -1.05 | p = 0.299 |
 > | Condition B | 0.83 | \[-0.70, 2.37\] | t(64) = 1.09 | p = 0.281 |
@@ -308,7 +308,7 @@ This can often be the case in linguistics experiments, where the different condi
 > $$AverageVoltage_{Cz} = -2.02 -0.26\times CondA+1.83\times CondB+2.28\times CondC$$
 
 > | Coefficient | beta | Confidence Interval | t | p |
-> |---------------|------------|-------------|---------------|-------------|
+> |----|----|----|----|----|
 > | Intercept (corresponding to Condition D) | -2.02 | \[-3.04, -0.99\] | t(64) = -3.94 | p\<.001 |
 > | Condition A | -0.26 | \[-1.70, 1.19\] | t(64) = -0.36 | p = 0.723 |
 > | Condition B | 1.83 | \[0.39, 3.28\] | t(64) = 2.53 | p = 0.014 |
@@ -326,9 +326,9 @@ This can often be the case in linguistics experiments, where the different condi
 
 Create a new variable with a factor to encode the **Region of Interest called ROI** based on the criteria defined above and two levels:
 
--   **Anterior:** electrodes F1, F2, F3, F4, F5, F6, Fz
+- **Anterior:** electrodes F1, F2, F3, F4, F5, F6, Fz
 
--   **Central:** electrodes C1, C2, C3, C4, C5, C6, Cz
+- **Central:** electrodes C1, C2, C3, C4, C5, C6, Cz
 
 Tip: You can create a variable as a function of the value of another variable using `case_when()` . Read the following page for instructions : <https://www.statology.org/conditional-mutating-r/>
 
@@ -344,7 +344,7 @@ eegDataAveraged$roi<-as.factor(eegDataAveraged$roi)
 
 ### Task 4.2: Multiple linear regression
 
--   Create a model to investigate if the AverageVoltage in the N400 window is related to the **Condition** and **ROI** predictors.
+- Create a model to investigate if the AverageVoltage in the N400 window is related to the **Condition** and **ROI** predictors.
 
 ```{r}
 mCA <-lm(AvgVoltage~Condition+roi, data = eegDataAveraged)

@@ -53,15 +53,15 @@ mCA <-lm(AvgVoltage~Condition+roi, data = eegDataAveraged)
 
 The data frame `eegDataAveraged` created in Assignment\$5 contains the following columns:
 
--   **Subject**: Factor with 17 levels from "1" to "17" indicating the participant
+- **Subject**: Factor with 17 levels from "1" to "17" indicating the participant
 
--   **Condition:** Factor with 4 levels: ("CondA", "CondB", "CondC" and "CondD") indicating the experimental condition.
+- **Condition:** Factor with 4 levels: ("CondA", "CondB", "CondC" and "CondD") indicating the experimental condition.
 
--   **Electrode**: Factor with 13 levels ("C1" ..."Cz", "F1" , ..." Fz") indicating the electrode of measure
+- **Electrode**: Factor with 13 levels ("C1" ..."Cz", "F1" , ..." Fz") indicating the electrode of measure
 
--   **roi:** Factor with 2 levels ("Anterior", "Central"), indicating a grouped electrodes region of interest
+- **roi:** Factor with 2 levels ("Anterior", "Central"), indicating a grouped electrodes region of interest
 
--   **AvgVoltage:** Numerical variable with the voltage measured at each electrode on the EEG collection averaged in the time window 250 to 550ms to investigate the N400 ERP component.
+- **AvgVoltage:** Numerical variable with the voltage measured at each electrode on the EEG collection averaged in the time window 250 to 550ms to investigate the N400 ERP component.
 
 ## Task #5 (Assignment#6 / [**After Workgroup 6**]{.underline}): Multiple Regression with two factors
 
@@ -78,15 +78,15 @@ summary(mEEG_interaction)
 
 From the resulting model fit, we can make the following observations:
 
--   The intercept represents the reference case: Condition D **in the Anterior region**.
+- The intercept represents the reference case: Condition D **in the Anterior region**.
 
--   The coefficients for the Condition dummy variables represent the change from the reference Condition D in the Anterior Region.
+- The coefficients for the Condition dummy variables represent the change from the reference Condition D in the Anterior Region.
 
--   The coefficient for `roiCentral` represents the change of Condition D from the anterior to the central region.
+- The coefficient for `roiCentral` represents the change of Condition D from the anterior to the central region.
 
--   The interaction coefficients represent the additional change with respect to the Condition coefficients from the Anterior to the Central region.
+- The interaction coefficients represent the additional change with respect to the Condition coefficients from the Anterior to the Central region.
 
--   The values indicate a significant change between the Conditions and the reference, without a significant impact on whether it is in the anterior or central region, with the exception of Condition C, that shows a nearly significant difference.
+- The values indicate a significant change between the Conditions and the reference, without a significant impact on whether it is in the anterior or central region, with the exception of Condition C, that shows a nearly significant difference.
 
 Let's visualize this interaction using the `ggeffects` package and the predict response function:
 
@@ -113,11 +113,11 @@ With this function, we asked `emmeans` to perform a pairwise comparison between 
 
 Considering only the comparisons to the reference level D, we can observe:
 
--   There is a significant difference between Condition C and the control condition D both in Central and Anterior region.
+- There is a significant difference between Condition C and the control condition D both in Central and Anterior region.
 
--   There is a significant difference between Condition B and the control condition D in both Central and Anterior region.
+- There is a significant difference between Condition B and the control condition D in both Central and Anterior region.
 
--   The difference between Condition A and Condition D is only significant in the Anterior region ($D=0.84,SE=0.284,t(876)=2.957, p=.017$).
+- The difference between Condition A and Condition D is only significant in the Anterior region ($D=0.84,SE=0.284,t(876)=2.957, p=.017$).
 
 The last contrast indicates a potential weak interaction between `roi` and `Condition` however, this is not clearly visible in the model.
 
@@ -188,7 +188,7 @@ We could report the results as follows considering the confidence interval for t
 > Coefficient
 >
 > |   | beta | Confidence Interval | t | p |
-> |----------------------|-------------|---------------|---------------|------------|
+> |----|----|----|----|----|
 > | Intercept (corresponding to Condition D, roi = Anterior) | -1.21 | \[-1.61, -0.82\] | t(876) = -6.03 | p\<.001 |
 > | ConditionCondA | -0.84 | \[-1.40, -0.28\] | t(876) = -2.96 | p = .003 |
 > | ConditionCondB | 0.79 | \[0.23, 1.34\] | t(876) = 2.77 | p = .006 |

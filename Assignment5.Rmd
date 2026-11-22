@@ -1,7 +1,7 @@
 ---
-title: "Fundamentals of Linear Models 2025 - 2026 - Assignment #5"
+title: "Fundamentals of Linear Models 2026 - 2027 - Assignment #5"
 author: "ENTER YOUR NAME and STUDENT ID"
-date: "2025-11-25"
+date: "2026-11-08"
 output:
   pdf_document: default
   html_notebook: default
@@ -43,13 +43,13 @@ Load the data into the environment using `readRDS()`
 
 The data file contains the following columns:
 
--   **time:** numerical time vector in seconds of the collected data with respect to the visual trigger, ranging from -0.2 (200ms before the trigger) to 0.8 (800 ms after the trigger)
+- **time:** numerical time vector in seconds of the collected data with respect to the visual trigger, ranging from -0.2 (200ms before the trigger) to 0.8 (800 ms after the trigger)
 
--   **Subject**: Factor with 17 levels from "1" to "17" indicating the participant
+- **Subject**: Factor with 17 levels from "1" to "17" indicating the participant
 
--   **Condition:** categorical factor with 4 levels: "CondA", "CondB", "CondC" and "CondD"
+- **Condition:** categorical factor with 4 levels: "CondA", "CondB", "CondC" and "CondD"
 
--   **Fp1 to CB2:** 62 columns with voltage values measured at each electrode on the EEG collection.
+- **Fp1 to CB2:** 62 columns with voltage values measured at each electrode on the EEG collection.
 
 ## **Task#2: Summarize and reorganize the data**
 
@@ -57,23 +57,23 @@ We want to Evaluate the presence or absence of a N400 Event Related Potential (E
 
 In order to do that we have to perform the following:
 
--   Calculate the average voltage in the time window 250-550ms for all Electrodes.
+- Calculate the average voltage in the time window 250-550ms for all Electrodes.
 
--   Select the relevant Regions of Interest:
+- Select the relevant Regions of Interest:
 
-    -   **Anterior:** electrodes F1, F2, F3, F4, F5, F6, Fz
+  - **Anterior:** electrodes F1, F2, F3, F4, F5, F6, Fz
 
-    -   **Central:** electrodes C1, C2, C3, C4, C5, C6, Cz
+  - **Central:** electrodes C1, C2, C3, C4, C5, C6, Cz
 
--   Compare the average voltage across experimental conditions against the **Control Condition**, which in this case is **Condition D**
+- Compare the average voltage across experimental conditions against the **Control Condition**, which in this case is **Condition D**
 
 ### Task #2.1: Subset data
 
 Select subset of the data for the analysis:
 
--   Time in the range 0.250 to 0.550 s
+- Time in the range 0.250 to 0.550 s
 
--   Electrodes for the Anterior and Central regions defined above.
+- Electrodes for the Anterior and Central regions defined above.
 
 ```{r}
 
@@ -107,9 +107,9 @@ Calculate average of data in the N400 window by averaging all points from 250 to
 
 ### Task#3.1: Fz Electrode
 
--   Select the data in the **Fz electrode**
+- Select the data in the **Fz electrode**
 
--   Create a model to investigate if the AverageVoltage on the Fz electrode in the N400 window is related to the **Condition** factor.
+- Create a model to investigate if the AverageVoltage on the Fz electrode in the N400 window is related to the **Condition** factor.
 
 ```{r}
 
@@ -120,9 +120,9 @@ Calculate average of data in the N400 window by averaging all points from 250 to
 
 Repeat the above for the Cz electrode
 
--   Select the data in the **Cz electrode**
+- Select the data in the **Cz electrode**
 
--   Create a model to investigate if the AverageVoltage on the Fz electrode in the N400 window is related to the **Condition** factor.
+- Create a model to investigate if the AverageVoltage on the Fz electrode in the N400 window is related to the **Condition** factor.
 
 ```{r}
 
@@ -141,9 +141,9 @@ Report the results of the analysis performed in the APA format described in the 
 
 Create a new variable with a factor to encode the **Region of Interest called ROI** based on the criteria defined above and two levels:
 
--   **Anterior:** electrodes F1, F2, F3, F4, F5, F6, Fz
+- **Anterior:** electrodes F1, F2, F3, F4, F5, F6, Fz
 
--   **Central:** electrodes C1, C2, C3, C4, C5, C6, Cz
+- **Central:** electrodes C1, C2, C3, C4, C5, C6, Cz
 
 Tip: You can create a variable as a function of the value of another variable using `case_when()` . Read the following page for instructions : <https://www.statology.org/conditional-mutating-r/>
 
@@ -153,7 +153,7 @@ Tip: You can create a variable as a function of the value of another variable us
 
 ### Task 4.2: Multiple linear regression
 
--   Create a model to investigate if the AverageVoltage on the in the N400 window is related to the **Condition** and **ROI** predictors.
+- Create a model to investigate if the AverageVoltage on the in the N400 window is related to the **Condition** and **ROI** predictors.
 
 ```{r}
 

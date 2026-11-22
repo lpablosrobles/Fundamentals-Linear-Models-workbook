@@ -38,7 +38,7 @@ Notebooks include chunks of code that can be executed and the output displayed a
 
 A full description of R Markdown is beyond the scope of this course, but also not required to follow the content and exercises. In the section below a basic introduction is given to create a Notebook, use the Visual editor and generate PDF output to hand-in your assignments.
 
-### Notebook instructions 
+### Notebook instructions
 
 ::: callout-caution
 Beware that the environment of a Notebook is not the same as the R session environment!

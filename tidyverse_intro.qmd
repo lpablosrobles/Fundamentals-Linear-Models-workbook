@@ -1,4 +1,4 @@
-# Introduction to tidyverse 1: data manipulation {#sec-the-r-language .unnumbered}
+# Introduction to tidyverse 1: data manipulation {#sec-tidyverse1 .unnumbered}
 
 ## 🌐 **What is the tidyverse?**
 
