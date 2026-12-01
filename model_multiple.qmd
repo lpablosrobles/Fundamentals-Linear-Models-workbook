@@ -52,7 +52,7 @@ summary(m1)
 
 What can be observed from the output?
 
--   Most of the elements are the same as in the simple linear models we saw before, with the exception of additional coefficients. R has created a model with the following **dummy variables**:
+- Most of the elements are the same as in the simple linear models we saw before, with the exception of additional coefficients. R has created a model with the following **dummy variables**:
 
 $$
 RWRT = b_o+b_1 \times ConditionB+b_2\times ConditionC+b_3\times ConditionD = 626.39-26.69\times ConditionB-29.86\times ConditionC-111.24\times ConditionD
@@ -69,13 +69,13 @@ his allows to encode the Condition levels as follows:
 
 So what is the meaning for each of the coefficients?
 
--   $b_0$: the intercept, corresponds to the **predicted** value when Condition = A: 626.39 ms
+- $b_0$: the intercept, corresponds to the **predicted** value when Condition = A: 626.39 ms
 
--   $b_1$: corresponds to the change of Condition B [with respect to the baseline condition (Condition A)]{.underline} when the other variables are 0, so the **predicted** value for Condition = B is: $626.39-29.69=596.7$
+- $b_1$: corresponds to the change of Condition B [with respect to the baseline condition (Condition A)]{.underline} when the other variables are 0, so the **predicted** value for Condition = B is: $626.39-29.69=596.7$
 
--   $b_2$: corresponds to the change of Condition C [with respect to the baseline condition (Condition A)]{.underline} when the other variables are 0, so the **predicted** value for Condition = C is: $626.39-29.86=596.53$
+- $b_2$: corresponds to the change of Condition C [with respect to the baseline condition (Condition A)]{.underline} when the other variables are 0, so the **predicted** value for Condition = C is: $626.39-29.86=596.53$
 
--   $b_3$: corresponds to the change of Condition D [with respect to the baseline condition (Condition A)]{.underline} when the other variables are 0, so the **predicted** value for Condition = D is: $626.39-111.24=515.15$
+- $b_3$: corresponds to the change of Condition D [with respect to the baseline condition (Condition A)]{.underline} when the other variables are 0, so the **predicted** value for Condition = D is: $626.39-111.24=515.15$
 
 What is the meaning of the statistic and p-value?: As in the linear model, the t-statistic presented for each coefficient is:
 
@@ -93,13 +93,13 @@ confint(m1)
 
 So based on the above output, we can conclude the following (pending model assumptions checking)
 
--   There is a relationship between **RWRT** and **Condition.**
+- There is a relationship between **RWRT** and **Condition.**
 
--   Condition = D is significantly different than the reference condition (Condition = A).
+- Condition = D is significantly different than the reference condition (Condition = A).
 
--   Conditions B and C do not significantly differ from the reference condition A.
+- Conditions B and C do not significantly differ from the reference condition A.
 
--   We cannot say whether there is a difference between Conditions B, C and D.
+- We cannot say whether there is a difference between Conditions B, C and D.
 
 As in the case of categorical predictors with two levels, R considers the first level of the categorical value as the reference.
 
@@ -109,9 +109,9 @@ As in the case of categorical predictors with two levels, R considers the first 
 
 R uses **treatment (dummy) coding** by default:
 
--   The *first level* alphabetically is the **reference**.
+- The *first level* alphabetically is the **reference**.
 
--   Coefficients for other levels represent differences from the reference.
+- Coefficients for other levels represent differences from the reference.
 
 To check the coding we can use the `contrasts` functions, that reproduces the table we showed above.
 

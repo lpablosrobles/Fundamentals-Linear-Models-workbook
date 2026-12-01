@@ -1,6 +1,6 @@
 ---
 editor: "visual"
-date: 08/12/2025
+date: 01/12/2026
 bibliography: references.bib
 execute:
   echo: true
@@ -40,13 +40,13 @@ For this data, we can use Spearman's rho to quantify the relationship.
 
 **Spearman’s rank correlation coefficient (ρ)** quantifies the **monotonic association** between two variables based on **ranked values**, not raw numeric magnitudes. It is therefore:
 
--    Non-parametric (no assumption of normality or linearity).
+- Non-parametric (no assumption of normality or linearity).
 
--   Robust to outliers and skewed distributions.
+- Robust to outliers and skewed distributions.
 
--   Appropriate when the relationship is monotonic but not necessarily linear.
+- Appropriate when the relationship is monotonic but not necessarily linear.
 
--   Useful when variables are ordinal or continuous but violate Pearson’s assumptions.
+- Useful when variables are ordinal or continuous but violate Pearson’s assumptions.
 
 We can calculate it using the same function as the one used for the Pearson's correlation coefficient `cor.test()`
 
@@ -56,12 +56,12 @@ cor.test(elp_data$Log10Freq,elp_data$RT)
 
 ## Interpretation of the output:
 
--   **ρ = −0.62** indicates a **negative monotonic association**:\
-    As word frequency increases, reaction times tend to decrease (participants recognize more frequent words faster).
+- **ρ = −0.62** indicates a **negative monotonic association**:\
+  As word frequency increases, reaction times tend to decrease (participants recognize more frequent words faster).
 
--   The **p-value \< .001** indicates that the association is statistically significant.
+- The **p-value \< .001** indicates that the association is statistically significant.
 
--   Because Spearman’s rho is rank-based, this finding is robust to the strong skew and occasional outliers typical of RT data.
+- Because Spearman’s rho is rank-based, this finding is robust to the strong skew and occasional outliers typical of RT data.
 
 ## APA-style reporting
 
