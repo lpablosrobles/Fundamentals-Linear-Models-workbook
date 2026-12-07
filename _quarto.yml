@@ -72,7 +72,7 @@ book:
          - model_multiple.qmd
          - model_posthoc.qmd
          - model_multiple2.qmd
-         - model_spearman.qmd
+         # - model_spearman.qmd
          - assignment5_key.qmd
       #   - using_libraries.qmd
       #   - tidyverse_intro.qmd
