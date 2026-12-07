@@ -2,7 +2,7 @@
 <html xmlns="http://www.w3.org/1999/xhtml" lang="en" xml:lang="en"><head>
 <meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
 <meta charset="utf-8">
-<meta name="generator" content="quarto-1.10.18">
+<meta name="generator" content="quarto-1.10.19">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
 <meta name="author" content="Dr.&nbsp;Leticia Pablos Robles">
 <title>Reading and Saving data in R – Fundamentals of Linear Models 2026-2027: Workbook</title>
@@ -96,10 +96,10 @@ div.csl-indent {
 <script src="site_libs/quarto-html/tippy.umd.min.js"></script>
 <script src="site_libs/quarto-html/anchor.min.js"></script>
 <link href="site_libs/quarto-html/tippy.css" rel="stylesheet">
-<link href="site_libs/quarto-html/quarto-syntax-highlighting-64a204ab8560d761af7679ceaba22944.css" rel="stylesheet" id="quarto-text-highlighting-styles">
+<link href="site_libs/quarto-html/quarto-syntax-highlighting-bf27225e3a48a9273f3daa8f8e829971.css" rel="stylesheet" id="quarto-text-highlighting-styles">
 <script src="site_libs/bootstrap/bootstrap.min.js"></script>
 <link href="site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
-<link href="site_libs/bootstrap/bootstrap-d3f7f8e73c8d287b30bcf59c2b563615.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light"><script id="quarto-search-options" type="application/json">{
+<link href="site_libs/bootstrap/bootstrap-631496449bf32ff9b0bb69a6bfd9195d.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light"><script id="quarto-search-options" type="application/json">{
   "location": "sidebar",
   "copy-button": false,
   "collapse-after": 3,
@@ -371,6 +371,12 @@ div.csl-indent {
  <span class="menu-text">Spearman’s rank correlation</span></a>
   </div>
 </li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./assignment5_key.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Assignment #5 - An EEG Processing Pipeline - Answer Key</span></a>
+  </div>
+</li>
       </ul>
 </li>
         <li class="sidebar-item sidebar-item-section">
@@ -540,12 +546,12 @@ div.csl-indent {
 <span><span class="fu"><a href="https://rdrr.io/r/utils/head.html">head</a></span><span class="op">(</span><span class="va">data_sample_r</span><span class="op">)</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
 <pre><code>       time Subject Condition       Fp1       Fpz       Fp2       AF3      AF4
-1 -0.200000       1        12 1.9596113 1.6237565 1.4964751 1.9707278 2.232514
-2 -0.198999       1        12 1.7536104 1.4013030 1.3669174 1.7740067 2.084792
-3 -0.197998       1        12 1.5272095 1.1631496 1.2091597 1.5532856 1.912671
-4 -0.196997       1        12 1.2834086 0.9148962 1.0254020 1.3115644 1.718250
-5 -0.195996       1        12 1.0260077 0.6621427 0.8183443 1.0523433 1.504029
-6 -0.194995       1        12 0.7589068 0.4100893 0.5914866 0.7800222 1.273008
+1 -0.200000       1     CondA 1.9596113 1.6237565 1.4964751 1.9707278 2.232514
+2 -0.198999       1     CondA 1.7536104 1.4013030 1.3669174 1.7740067 2.084792
+3 -0.197998       1     CondA 1.5272095 1.1631496 1.2091597 1.5532856 1.912671
+4 -0.196997       1     CondA 1.2834086 0.9148962 1.0254020 1.3115644 1.718250
+5 -0.195996       1     CondA 1.0260077 0.6621427 0.8183443 1.0523433 1.504029
+6 -0.194995       1     CondA 0.7589068 0.4100893 0.5914866 0.7800222 1.273008
           F7          F5        F3        F1        Fz        F2        F4
 1  0.9002055  0.97041392 1.6839135 1.8026822 1.7678664 1.8301742 1.8249546
 2  0.7315209  0.80466543 1.5461834 1.6655317 1.6480326 1.7056625 1.6921552
