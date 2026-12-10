@@ -84,7 +84,7 @@ book:
           - model_contrasts.qmd
           - model_multicollinearity.qmd
           - model_spearman.qmd
-          #- assignment6_key.qmd
+          - assignment6_key.qmd
       #   - intro_to_r.qmd
       #   - using_libraries.qmd
       #   - tidyverse_intro.qmd
